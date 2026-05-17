@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMATICA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0a0c;--surf:#111116;--card:#17171e;--bord:#252535;
+  --gold:#c9a84c;--gold2:#e8c97a;--red:#b02020;--blue:#1a4e8a;
+  --text:#e0dbd2;--muted:#55515c;
+}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+position:sticky;top:0;z-index:200;
+background:rgba(10,10,12,.97);
+border-bottom:1px solid var(–bord);
+padding:0 28px;
+display:flex;align-items:center;justify-content:space-between;
+height:58px;gap:16px;
+}
+.logo{
+font-family:Impact,“Arial Black”,sans-serif;
+font-size:1.6rem;letter-spacing:7px;
+color:var(–gold);white-space:nowrap;
+text-shadow:0 0 28px rgba(201,168,76,.35);
+}
+.logo span{color:var(–text);}
+nav{display:flex;gap:14px;flex-wrap:wrap;}
+nav button{
+background:none;border:none;color:var(–muted);
+font-family:monospace;font-size:.66rem;
+letter-spacing:2px;text-transform:uppercase;
+cursor:pointer;padding:3px 0;
+border-bottom:1px solid transparent;
+transition:color .15s,border-color .15s;
+}
+nav button:hover,nav button.active{color:var(–gold);border-bottom-color:var(–gold);}
+
+/* HERO */
+.hero{
+padding:56px 28px 42px;text-align:center;
+background:linear-gradient(180deg,rgba(201,168,76,.05) 0%,transparent 100%);
+border-bottom:1px solid var(–bord);
+}
+.eyebrow{
+font-family:monospace;font-size:.62rem;letter-spacing:5px;
+color:var(–gold);text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{
+font-family:Impact,“Arial Black”,sans-serif;
+font-size:clamp(2.2rem,6vw,5rem);
+letter-spacing:4px;line-height:.95;
+color:var(–text);margin-bottom:14px;
+}
+.hero h1 em{color:var(–gold);font-style:italic;font-family:Georgia,serif;}
+.hero p{font-size:1.05rem;color:var(–muted);font-style:italic;max-width:460px;margin:0 auto;line-height:1.7;}
+
+/* STATS */
+.stats{
+display:flex;justify-content:center;gap:44px;flex-wrap:wrap;
+padding:15px 28px;
+background:var(–surf);border-bottom:1px solid var(–bord);
+margin-bottom:28px;
+}
+.stat{text-align:center;}
+.stat b{
+font-family:Impact,sans-serif;font-size:1.8rem;
+color:var(–gold);letter-spacing:2px;display:block;
+}
+.stat span{
+font-family:monospace;font-size:.58rem;
+letter-spacing:2px;color:var(–muted);text-transform:uppercase;
+}
+
+/* CONTROLS */
+.controls{
+padding:0 28px 22px;
+display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+}
+.sw{position:relative;flex:1;min-width:190px;max-width:340px;}
+.sw input{
+width:100%;background:var(–surf);
+border:1px solid var(–bord);border-radius:3px;
+padding:9px 12px 9px 34px;
+color:var(–text);font-family:monospace;font-size:.74rem;
+outline:none;transition:border-color .15s;
+}
+.sw input:focus{border-color:var(–gold);}
+.sw input::placeholder{color:var(–muted);}
+.sw-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(–muted);}
+.fb{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–muted);padding:9px 15px;
+font-family:monospace;font-size:.62rem;
+letter-spacing:1px;text-transform:uppercase;
+cursor:pointer;border-radius:3px;transition:all .15s;
+}
+.fb:hover,.fb.on{background:var(–gold);color:#000;border-color:var(–gold);}
+.ss{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–text);padding:9px 11px;
+font-family:monospace;font-size:.62rem;
+outline:none;cursor:pointer;border-radius:3px;
+}
+
+/* LABEL */
+.lbl{
+display:flex;align-items:center;gap:14px;
+padding:0 28px 18px;
+color:var(–muted);font-family:monospace;
+font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+}
+.lbl::before,.lbl::after{content:’’;flex:1;height:1px;background:var(–bord);}
+
+/* GRID */
+.grid{
+padding:0 28px 70px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+gap:3px;
+}
+
+/* CARD */
+.card{
+background:var(–card);
+position:relative;overflow:hidden;cursor:pointer;
+border:1px solid var(–bord);
+10:08
+transition:transform .25s,box-shadow .25s;
+}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 48px rgba(0,0,0,.75),0 0 0 1px var(–gold);
+z-index:10;
+}
+
+.pbox{width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;background:var(–surf);}
+.pimg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s;}
+.card:hover .pimg{transform:scale(1.06);}
+
+.pskel{
+position:absolute;inset:0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#1a1a26,#0e0e18);gap:7px;
+}
+.pskel-yr{font-family:Impact,sans-serif;font-size:2.4rem;color:rgba(255,255,255,.07);letter-spacing:4px;}
+.pskel-ttl{font-family:monospace;font-size:.75rem;color:rgba(255,255,255,.18);letter-spacing:1px;text-align:center;padding:0 10px;line-height:1.3;}
+
+.ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.97) 0%,rgba(10,10,12,.28) 52%,transparent 70%);}
+
+.playic{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:44px;height:44px;
+border:2px solid rgba(255,255,255,.75);border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+opacity:0;transition:opacity .2s,transform .2s;
+background:rgba(0,0,0,.32);
+}
+.playic::after{content:’’;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px;}
+.card:hover .playic{opacity:1;transform:translate(-50%,-50%) scale(1.08);}
+
+.rnk{
+position:absolute;top:8px;left:8px;
+background:rgba(10,10,12,.88);border:1px solid var(–bord);
+font-family:Impact,sans-serif;font-size:.95rem;color:var(–gold);
+padding:2px 8px;letter-spacing:2px;z-index:2;
+}
+.tbadge{
+position:absolute;top:8px;right:8px;
+font-family:monospace;font-size:.5rem;
+letter-spacing:2px;padding:2px 6px;
+text-transform:uppercase;z-index:2;border-radius:2px;
+}
+.tf{background:var(–red);color:#fff;}
+.ts{background:var(–blue);color:#fff;}
+
+.cinfo{position:absolute;bottom:0;left:0;right:0;padding:14px 11px 11px;z-index:2;}
+.ct{font-size:.97rem;font-weight:bold;line-height:1.2;margin-bottom:2px;color:var(–text);}
+.cm{font-family:monospace;font-size:.56rem;color:var(–muted);letter-spacing:1px;margin-bottom:6px;}
+.csc{display:flex;align-items:center;gap:5px;}
+.cst{display:flex;gap:1px;}
+.s{font-size:.64rem;color:var(–muted);}
+.s.on{color:var(–gold);}
+.cn{font-family:Impact,sans-serif;font-size:1.15rem;color:var(–gold);}
+.ctg{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;}
+.tg{font-family:monospace;font-size:.5rem;letter-spacing:1px;padding:1px 5px;border:1px solid var(–bord);color:var(–muted);border-radius:2px;}
+
+/* ═══ MODAL ═══ */
+.bk{
+position:fixed;inset:0;
+background:rgba(0,0,0,.9);
+z-index:500;
+display:none;
+align-items:center;justify-content:center;
+padding:12px;
+}
+.bk.open{display:flex;}
+
+.modal{
+background:var(–card);
+border:1px solid var(–bord);
+max-width:840px;width:100%;
+max-height:92vh;overflow-y:auto;
+position:relative;border-radius:2px;
+}
+
+.mcls{
+position:absolute;top:11px;right:11px;
+background:rgba(10,10,12,.88);border:1px solid var(–bord);
+color:var(–muted);width:30px;height:30px;
+font-size:1rem;cursor:pointer;z-index:10;
+border-radius:2px;display:flex;align-items:center;justify-content:center;
+transition:all .15s;
+}
+.mcls:hover{border-color:var(–gold);color:var(–gold);}
+
+/* video */
+.vzone{width:100%;aspect-ratio:16/9;background:#000;position:relative;overflow:hidden;}
+.vpbg{
+position:absolute;inset:0;width:100%;height:100%;
+object-fit:cover;filter:blur(14px) brightness(.3);transform:scale(1.1);transition:opacity .3s;
+}
+.vpctr{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+height:88%;width:auto;max-width:38%;
+object-fit:contain;box-shadow:0 8px 48px rgba(0,0,0,.9);transition:opacity .3s;
+}
+.vov{
+position:absolute;inset:0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:11px;cursor:pointer;
+}
+.pbig{
+width:64px;height:64px;
+border:3px solid rgba(255,255,255,.9);border-radius:50%;
+10:08
+display:flex;align-items:center;justify-content:center;
+background:rgba(0,0,0,.3);transition:transform .18s,background .18s;
+}
+.pbig::after{content:’’;border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px;}
+.vov:hover .pbig{transform:scale(1.1);background:rgba(201,168,76,.2);}
+.plbl{font-family:Impact,sans-serif;font-size:.88rem;letter-spacing:4px;color:rgba(255,255,255,.7);}
+.mifr{position:absolute;inset:0;width:100%;height:100%;border:none;z-index:5;}
+
+/* modal body */
+.mbody{padding:22px 26px 26px;}
+.mtop{display:flex;gap:16px;align-items:flex-start;margin-bottom:15px;}
+.mthumb{flex-shrink:0;width:84px;border:1px solid var(–bord);overflow:hidden;aspect-ratio:2/3;background:var(–surf);border-radius:2px;}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.minfo{flex:1;}
+.minfo h2{font-family:Impact,“Arial Black”,sans-serif;font-size:1.75rem;letter-spacing:2px;color:var(–text);line-height:1;margin-bottom:4px;}
+.mmeta{font-family:monospace;font-size:.6rem;color:var(–muted);letter-spacing:2px;margin-bottom:9px;}
+.mscr{display:flex;align-items:baseline;gap:6px;}
+.mscr-n{font-family:Impact,sans-serif;font-size:2.6rem;color:var(–gold);line-height:1;text-shadow:0 0 18px rgba(201,168,76,.4);}
+.mscr-l{font-family:monospace;font-size:.56rem;color:var(–muted);letter-spacing:2px;}
+.mdesc{font-size:.95rem;line-height:1.8;color:#9d9595;font-style:italic;border-left:2px solid var(–gold);padding-left:12px;margin-bottom:16px;}
+.mgtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.mgtag{font-family:monospace;font-size:.56rem;padding:2px 8px;border:1px solid var(–bord);color:var(–muted);letter-spacing:1px;border-radius:2px;}
+
+/* comments */
+.csec{border-top:1px solid var(–bord);padding-top:18px;}
+.csec h3{font-family:Impact,sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(–text);margin-bottom:14px;}
+.cform{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.crow{display:flex;gap:8px;}
+.ci{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–text);padding:8px 11px;
+font-family:Georgia,serif;font-size:.92rem;
+outline:none;border-radius:2px;width:100%;
+transition:border-color .15s;
+}
+.ci:focus{border-color:var(–gold);}
+.ci::placeholder{color:var(–muted);font-style:italic;}
+.ci-name{flex:0 0 150px;}
+.rbox{
+display:flex;gap:3px;align-items:center;
+padding:8px 11px;
+background:var(–surf);border:1px solid var(–bord);
+border-radius:2px;flex-shrink:0;
+}
+.rlbl{font-family:monospace;font-size:.52rem;color:var(–muted);letter-spacing:1px;margin-right:3px;}
+.rs{
+background:none;border:none;color:var(–muted);
+font-size:1.1rem;cursor:pointer;padding:0 2px;
+transition:color .12s,transform .12s;
+}
+.rs:hover,.rs.on{color:var(–gold);}
+.rs:hover{transform:scale(1.2);}
+.cta{resize:vertical;min-height:72px;}
+.sbtn{
+align-self:flex-end;
+background:var(–gold);color:#000;border:none;
+padding:9px 26px;
+font-family:Impact,sans-serif;font-size:.9rem;letter-spacing:3px;
+cursor:pointer;border-radius:2px;transition:background .15s,transform .1s;
+}
+.sbtn:hover{background:var(–gold2);transform:translateY(-1px);}
+.sbtn:active{transform:translateY(0);}
+.clist{display:flex;flex-direction:column;gap:12px;}
+.citem{
+background:var(–surf);border:1px solid var(–bord);
+padding:12px;border-radius:2px;
+}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.cauthor{font-family:Impact,sans-serif;font-size:.9rem;letter-spacing:2px;color:var(–gold);}
+.cdate{font-family:monospace;font-size:.55rem;color:var(–muted);}
+.cstars{color:var(–gold);font-size:.72rem;margin-bottom:4px;}
+.ctxt{font-size:.88rem;color:#928a8a;line-height:1.65;font-style:italic;}
+.no-c{text-align:center;color:var(–muted);font-style:italic;padding:18px;font-size:.88rem;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(–bord);}
+
+@media(max-width:700px){
+header{padding:0 12px;}
+nav{display:none;}
+.hero{padding:32px 12px 26px;}
+10:08
+.stats{gap:20px;padding:12px;}
+.controls{padding:0 12px 16px;}
+.grid{padding:0 12px 40px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));}
+.mbody{padding:16px 13px;}
+.mtop{flex-direction:column;}
+.mthumb{width:72px;}
+.crow{flex-direction:column;}
+.ci-name{flex:unset;}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo">CINE<span>MATICA</span></div>
+  <nav>
+    <button class="active" onclick="setType('all',this)">Все</button>
+    <button onclick="setType('film',this)">Фильмы</button>
+    <button onclick="setType('series',this)">Сериалы</button>
+    <button onclick="setGenre('Драма')">Драма</button>
+    <button onclick="setGenre('Триллер')">Триллер</button>
+    <button onclick="setGenre('Sci-Fi')">Sci-Fi</button>
+    <button onclick="setGenre('Криминал')">Криминал</button>
+    <button onclick="setGenre('Ужасы')">Ужасы</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">✦ Кинематографический рейтинг ✦</p>
+  <h1>Лучшие<br><em>фильмы</em> &amp; сериалы</h1>
+  <p>120 работ мирового кинематографа с постерами и трейлерами</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><b id="st">120</b><span>Всего</span></div>
+  <div class="stat"><b id="sf">0</b><span>Фильмов</span></div>
+  <div class="stat"><b id="ss">0</b><span>Сериалов</span></div>
+  <div class="stat"><b>9.5</b><span>Топ оценка</span></div>
+</div>
+
+<div class="controls">
+  <div class="sw">
+    <span class="sw-ic">🔍</span>
+    <input type="text" placeholder="Поиск по названию или жанру…" id="q" oninput="render()">
+  </div>
+  <button class="fb on" id="fb0" onclick="setType('all',this)">Все</button>
+  <button class="fb" id="fb1" onclick="setType('film',this)">Фильмы</button>
+  <button class="fb" id="fb2" onclick="setType('series',this)">Сериалы</button>
+  <select class="ss" onchange="sortBy=this.value;render()">
+    <option value="score">По оценке ↓</option>
+    <option value="year">По году ↓</option>
+    <option value="title">По названию</option>
+  </select>
+</div>
+
+<div class="lbl" id="lbl">Все — 120 результатов</div>
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+
+<div class="bk" id="bk" onclick="bgClose(event)">
+  <div class="modal">
+    <button class="mcls" onclick="closeModal()">✕</button>
+
+```
+<div class="vzone" id="vzone">
+  <img class="vpbg"  id="vpbg"  src="" alt="">
+  <img class="vpctr" id="vpctr" src="" alt="">
+  <div class="vov" id="vov" onclick="playTrailer()">
+    <div class="pbig"></div>
+    <span class="plbl">СМОТРЕТЬ ТРЕЙЛЕР</span>
+  </div>
+</div>
+
+<div class="mbody">
+  <div class="mtop">
+    <div class="mthumb"><img id="mth" src="" alt=""></div>
+    <div class="minfo">
+      <h2 id="mttl"></h2>
+      <div class="mmeta" id="mmeta"></div>
+      <div class="mscr">
+        <span class="mscr-n" id="mscr"></span>
+        <span class="mscr-l">/ 10</span>
+      </div>
+    </div>
+  </div>
+  <p class="mdesc" id="mdesc"></p>
+  <div class="mgtags" id="mgtags"></div>
+
+  <div class="csec">
+    <h3>КОММЕНТАРИИ</h3>
+    <div class="cform">
+      <div class="crow">
+        <input class="ci ci-name" type="text" placeholder="Ваше имя" id="cname">
+        <div class="rbox">
+          <span class="rlbl">ОЦЕНКА</span>
+          <button class="rs" data-v="1" onclick="setR(1)">★</button>
+          <button class="rs" data-v="2" onclick="setR(2)">★</button>
+          <button class="rs" data-v="3" onclick="setR(3)">★</button>
+          <button class="rs" data-v="4" onclick="setR(4)">★</button>
+          <button class="rs" data-v="5" onclick="setR(5)">★</button>
+        </div>
+      </div>
+      <textarea class="ci cta" placeholder="Ваш комментарий…" id="ctxt"></textarea>
+      <button class="sbtn" onclick="addComment()">ОТПРАВИТЬ</button>
+    </div>
+    <div class="clist" id="clist"></div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+var MOVIES = [
+10:08
+{id:1,  t:"Побег из Шоушенка",      y:1994, tp:"film",   sc:9.3, g:["Драма"],              d:"Фрэнк Дарабонт",  dur:"2ч 22мин",    p:"https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg", yt:"6hB3S9bIaco", desc:"История о надежде, дружбе и свободе духа. Энди Дюфрейн осуждён за убийство, которого не совершал."},
+  {id:2,  t:"Крёстный отец",           y:1972, tp:"film",   sc:9.2, g:["Драма","Криминал"],   d:"Ф.Ф. Коппола",    dur:"2ч 55мин",    p:"https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsLegiokantuU.jpg", yt:"sY1S34973zA", desc:"Эпическая сага о семье американских мафиози, власти, предательстве и цене лояльности."},
+  {id:3,  t:"Во все тяжкие",           y:2008, tp:"series", sc:9.5, g:["Драма","Криминал"],   d:"Винс Гиллиган",   dur:"5 сезонов",   p:"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",  yt:"HhesaQXLuRY", desc:"Учитель химии превращается в криминального гения, производя метамфетамин."},
+  {id:4,  t:"Тёмный рыцарь",           y:2008, tp:"film",   sc:9.0, g:["Экшн","Триллер"],     d:"К. Нолан",        dur:"2ч 32мин",    p:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg", yt:"EXeTwQWrcwY", desc:"Бэтмен противостоит Джокеру — воплощению хаоса, который сеет панику в Готэме."},
+  {id:5,  t:"Чернобыль",               y:2019, tp:"series", sc:9.3, g:["История","Драма"],    d:"Йохан Ренк",      dur:"5 эпизодов",  p:"https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg", yt:"s9APLXM9Ei8", desc:"Минисериал HBO о катастрофе на ЧАЭС в 1986 году."},
+  {id:6,  t:"Игра престолов",          y:2011, tp:"series", sc:9.2, g:["Фэнтези","Драма"],    d:"Бениофф, Вайс",   dur:"8 сезонов",   p:"https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg", yt:"KPLWWIOCOOQ", desc:"Политические интриги и война в эпическом мире Вестероса."},
+  {id:7,  t:"Список Шиндлера",         y:1993, tp:"film",   sc:9.0, g:["Драма","История"],    d:"С. Спилберг",     dur:"3ч 15мин",    p:"https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg", yt:"gG22XNhtnoY", desc:"Реальная история Оскара Шиндлера, спасшего более тысячи евреев во время Холокоста."},
+  {id:8,  t:"Прослушка",               y:2002, tp:"series", sc:9.3, g:["Криминал","Драма"],   d:"Дэвид Саймон",    dur:"5 сезонов",   p:"https://image.tmdb.org/t/p/w500/4bCTOPmgfYDVRFkLjvPtCEJB5vQ.jpg", yt:"JvGJh_D9wBs", desc:"Полицейские наблюдают за наркодилерами Балтимора. Одна из лучших криминальных драм."},
+  {id:9,  t:"Клан Сопрано",            y:1999, tp:"series", sc:9.2, g:["Драма","Криминал"],   d:"Дэвид Чейз",      dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/57okJJUBK0AaijxHa9oqo6oBmwq.jpg", yt:"aF54NqHkI-0", desc:"Гангстер Тони Сопрано балансирует между семейными ценностями и руководством мафией."},
+  {id:10, t:"Настоящий детектив",      y:2014, tp:"series", sc:9.0, g:["Триллер","Криминал"], d:"Ник Пиццолатто",  dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/zdKRDaOceBj99rScRBM8FCDNnUU.jpg", yt:"2TonDMkFT8Q", desc:"Два детектива расследуют серию ритуальных убийств в Луизиане."},
+  {id:11, t:"Властелин колец: Возвращение короля", y:2003, tp:"film", sc:9.0, g:["Фэнтези","Приключения"], d:"П. Джексон", dur:"3ч 21мин", p:"https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg", yt:"r5X-hFf6Bwo", desc:"Грандиозный финал трилогии о войне за Кольцо Всевластья."},
+  {id:12, t:"Пульп Фикшн",             y:1994, tp:"film",   sc:8.9, g:["Криминал","Комедия"], d:"К. Тарантино",    dur:"2ч 34мин",    p:"https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg", yt:"s7EdQ4FqbhY", desc:"Переплетённые истории преступников в Лос-Анджелесе."},
+  {id:13, t:"Наследники",              y:2018, tp:"series", sc:8.9, g:["Драма","Комедия"],    d:"Дж. Армстронг",   dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/qjL96hiE4CpRDc2q5cEqh0WGHf6.jpg", yt:"OWVfbHqEMhU", desc:"Семья медиамагната борется за контроль над империей."},
+10:08
+{id:14, t:"Лучше звоните Солу",      y:2015, tp:"series", sc:8.9, g:["Драма","Криминал"],   d:"Винс Гиллиган",   dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/fC2HDm5t0kR9WNpNuA7hhYS4Vmr.jpg", yt:"HN4oZdykJFc", desc:"Предыстория адвоката Сола Гудмана — как Джимми МакГилл стал юристом преступного мира."},
+  {id:15, t:"Гравити Фолз",            y:2012, tp:"series", sc:8.9, g:["Анимация","Мистерия"],d:"Алекс Хирш",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/5GFkMhFpSHHHFRiVEzWqcWMTjBd.jpg", yt:"fBs89MVjDtk", desc:"Близнецы проводят лето в таинственном городке, полном паранормальных явлений."},
+  {id:16, t:"Форрест Гамп",            y:1994, tp:"film",   sc:8.8, g:["Драма","Комедия"],    d:"Р. Земекис",      dur:"2ч 22мин",    p:"https://image.tmdb.org/t/p/w500/saHP97rTPS5eLmrLQEcANmKrsFl.jpg", yt:"bLvqoHBptjg", desc:"Жизнь простодушного Форреста Гампа в эпицентре американской истории."},
+  {id:17, t:"Бойцовский клуб",         y:1999, tp:"film",   sc:8.8, g:["Триллер","Драма"],    d:"Д. Финчер",       dur:"2ч 19мин",    p:"https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg", yt:"qtRKdVHc-cE", desc:"Офисный работник создаёт подпольный бойцовский клуб, который перерастает в нечто большее."},
+  {id:18, t:"Начало",                  y:2010, tp:"film",   sc:8.8, g:["Sci-Fi","Триллер"],   d:"К. Нолан",        dur:"2ч 28мин",    p:"https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg", yt:"YoHD9XEInc0", desc:"Похититель идей должен посадить мысль в чужой разум через несколько уровней сновидений."},
+  {id:19, t:"Острые козырьки",         y:2013, tp:"series", sc:8.8, g:["Криминал","Драма"],   d:"Стивен Найт",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/wiE9doxiLwq3WierobiH1j6Dh2c.jpg", yt:"oVzVdvGIC7U", desc:"Бирмингемская гангстерская семья Шелби строит криминальную империю после Первой мировой."},
+  {id:20, t:"Одни из нас",             y:2023, tp:"series", sc:8.8, g:["Ужасы","Драма"],      d:"К. Мэйзин",       dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg", yt:"uLtkt8BonwM", desc:"Постапокалиптический мир, захваченный грибковой инфекцией. История выживания и любви."},
+  {id:21, t:"Тёмная",                  y:2017, tp:"series", sc:8.8, g:["Sci-Fi","Мистерия"],  d:"Б.Б. Одар",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/apbrbWs5WHD6aWAV6EFi5GRrLMs.jpg", yt:"rrwycJ08PSA", desc:"В немецком городке события разворачиваются одновременно в нескольких временных эпохах."},
+  {id:22, t:"Гудфеллас",               y:1990, tp:"film",   sc:8.7, g:["Криминал","Биография"],d:"М. Скорсезе",    dur:"2ч 26мин",    p:"https://image.tmdb.org/t/p/w500/6QMSLvU3oVFMjShkfKMb2EHkKaP.jpg", yt:"qo5jJpHtI1Y", desc:"Восхождение и падение Генри Хилла в нью-йоркской мафии."},
+  {id:23, t:"Мандалорец",              y:2019, tp:"series", sc:8.7, g:["Sci-Fi","Вестерн"],   d:"Джон Фавро",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/sWgBv7LV2reencez1MD7BuXqlBd.jpg", yt:"aOC8E8z_ifw", desc:"Охотник за головами в далёкой галактике берёт под защиту малыша Йоду."},
+  {id:24, t:"Карточный домик",         y:2013, tp:"series", sc:8.7, g:["Драма","Триллер"],    d:"Бо Уиллимон",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/hKkZc7L4HGs3bTLZDxNmczqESvJ.jpg", yt:"UW7fToE_oGQ", desc:"Циничный политик манипулирует всеми вокруг ради власти."},
+  {id:25, t:"Корона",                  y:2016, tp:"series", sc:8.7, g:["История","Биография"],d:"Питер Морган",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/1M876KPjulVwppEpldhdc8V4o68.jpg", yt:"JWtnJjn6ng0", desc:"Сага о правлении королевы Елизаветы II."},
+  {id:26, t:"Симпсоны",                y:1989, tp:"series", sc:8.7, g:["Анимация","Комедия"], d:"Мэтт Грёнинг",    dur:"35+ сезонов", p:"https://image.tmdb.org/t/p/w500/nyKEMUWCGHrMxTDPk1fipJGR6La.jpg", yt:"tE0yG4FKPAY", desc:"Культовая семья Симпсонов в городке Спрингфилд."},
+10:08
+
+
+{id:27, t:"Пацаны",                  y:2019, tp:"series", sc:8.7, g:["Sci-Fi","Экшн"],      d:"Эрик Криптон",    dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/mY7SeH4HFFxW1hiI6cWuwCRKptN.jpg", yt:"sGH4CTzao0A", desc:"Мир корпоративных супергероев. Группа обычных людей идёт против системы."},
+  {id:28, t:"Матрица",                 y:1999, tp:"film",   sc:8.7, g:["Sci-Fi","Экшн"],      d:"Вачовски",        dur:"2ч 16мин",    p:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg", yt:"vKQi3bBA1y8", desc:"Хакер обнаруживает, что мир — лишь компьютерная симуляция."},
+  {id:29, t:"Интерстеллар",            y:2014, tp:"film",   sc:8.6, g:["Sci-Fi","Драма"],     d:"К. Нолан",        dur:"2ч 49мин",    p:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", yt:"zSWdZVtXT7E", desc:"Астронавты отправляются через червоточину в поисках новой планеты для человечества."},
+  {id:30, t:"Ход королевы",            y:2020, tp:"series", sc:8.6, g:["Драма"],              d:"Скотт Фрэнк",     dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/34OGjFEbHj0E3lE2w0iTUVqqwGh.jpg", yt:"CDrieqwSdgI", desc:"Девочка-вундеркинд с шахматным даром поднимается к вершине мирового спорта."},
+  {id:31, t:"Мир Дикого Запада",       y:2016, tp:"series", sc:8.6, g:["Sci-Fi","Вестерн"],   d:"Дж. Нолан",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/8MfgyFHf7XEboZJPZXCIDqqiz6e.jpg", yt:"sU0oZsqCtiE", desc:"В парке с андроидами у роботов начинает просыпаться сознание."},
+  {id:32, t:"Молчание ягнят",          y:1991, tp:"film",   sc:8.6, g:["Триллер","Ужасы"],    d:"Дж. Демми",       dur:"1ч 58мин",    p:"https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg", yt:"W6Mm8Sbe__o", desc:"Стажёр ФБР консультируется с Ганнибалом Лектером для поимки серийного убийцы."},
+  {id:33, t:"Унесённые призраками",    y:2001, tp:"film",   sc:8.6, g:["Аниме","Фэнтези"],    d:"Хаяо Миядзаки",   dur:"2ч 5мин",    p:"https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg", yt:"ByXuk9QqQkk", desc:"Тихиро попадает в волшебный мир духов и должна спасти родителей."},
+  {id:34, t:"Сёгун",                   y:2024, tp:"series", sc:8.6, g:["История","Драма"],    d:"Р. Кондо",        dur:"10 эпизодов", p:"https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg4bQkFAJnCT.jpg", yt:"aJR4rnwk7Eo", desc:"Английский мореплаватель в феодальной Японии XVI века втянут в борьбу за власть."},
+  {id:35, t:"Семь",                    y:1995, tp:"film",   sc:8.6, g:["Триллер","Криминал"], d:"Д. Финчер",       dur:"2ч 7мин",     p:"https://image.tmdb.org/t/p/w500/6yoghtyTpznpBik8EngEmJskVjO.jpg", yt:"znmZoVkCjpI", desc:"Детективы охотятся за убийцей, чьи преступления вдохновлены семью смертными грехами."},
+  {id:36, t:"Звёздные войны: Новая надежда", y:1977, tp:"film", sc:8.6, g:["Sci-Fi","Приключения"], d:"Дж. Лукас", dur:"2ч 1мин", p:"https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg", yt:"vZ734NWnAHA", desc:"Фермер присоединяется к повстанцам в борьбе против Галактической Империи."},
+  {id:37, t:"Минхант",                 y:2017, tp:"series", sc:8.6, g:["Криминал","Триллер"], d:"Д. Финчер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/vFkCGhHHrwP8ERFsaqBqAA2Equo.jpg", yt:"4yHmJiPqAK4", desc:"Агенты ФБР разрабатывают науку профилирования, беседуя с серийными убийцами."},
+  {id:38, t:"Мистер Робот",            y:2015, tp:"series", sc:8.5, g:["Триллер","Sci-Fi"],   d:"С. Эсмаил",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/oKIBhzZzDX07SoTnCmZVpznmBVP.jpg", yt:"xIBiJ_L6elos", desc:"Параноидальный хакер вступает в революционную группировку против корпораций."},
+  {id:39, t:"1+1 (Неприкасаемые)",     y:2011, tp:"film",   sc:8.5, g:["Драма","Комедия"],    d:"О. Накаш",        dur:"1ч 52мин",    p:"https://image.tmdb.org/t/p/w500/bLzaAbvCPjh7pNbxhiwb5mhFQ6U.jpg", yt:"WPUIgT4e5xk", desc:"Аристократ-паралитик нанимает бывшего заключённого. Французский шедевр о дружбе."},
+10:08
+{id:40, t:"Пространство",            y:2015, tp:"series", sc:8.5, g:["Sci-Fi","Драма"],     d:"М. Фергюс",       dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/9dZndDlNaqFqHABMSVGMOo2TLNF.jpg", yt:"HVbbOLFGOpQ", desc:"Детектив, активистка и пилот раскрывают межпланетный заговор в будущем."},
+  {id:41, t:"Паразиты",                y:2019, tp:"film",   sc:8.5, g:["Триллер","Драма"],    d:"Пон Джун-хо",     dur:"2ч 12мин",    p:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg", yt:"5xH0HfJHsaY", desc:"Семья бедняков проникает в жизнь богатой семьи. Социальная сатира-триллер."},
+  {id:42, t:"Американская история X",  y:1998, tp:"film",   sc:8.5, g:["Драма","Криминал"],   d:"Тони Кэй",        dur:"1ч 59мин",    p:"https://image.tmdb.org/t/p/w500/q8bHgli0NMJkXzkyh6ZGdkWfxn8.jpg", yt:"06gDiIV6qes", desc:"Бывший неонацист пытается удержать брата от повторения своих ошибок."},
+  {id:43, t:"Кобра Кай",               y:2018, tp:"series", sc:8.5, g:["Боевые искусства","Драма"], d:"Дж. Хёрвиц", dur:"6 сезонов", p:"https://image.tmdb.org/t/p/w500/6POBOhu5lnOzZWCZs3tPQ7BWYLM.jpg", yt:"xp7YOpSBCbk", desc:"Продолжение истории Малыша Каратиста: старые соперники снова встречаются."},
+  {id:44, t:"Отступники",              y:2006, tp:"film",   sc:8.5, g:["Криминал","Триллер"], d:"М. Скорсезе",     dur:"2ч 31мин",    p:"https://image.tmdb.org/t/p/w500/amvmeQWheahG3StKwIE1f7jRnkZ.jpg", yt:"SGWTpVVMFMw", desc:"Полицейский внедряется в мафию, а мафиози — в полицию."},
+  {id:45, t:"Побег",                   y:2005, tp:"series", sc:8.5, g:["Триллер","Экшн"],     d:"П. Шауэрс",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/6WYe0InjOGEkwnMgvzHa3w0Cdhw.jpg", yt:"El94OQDtAXA", desc:"Инженер идёт в тюрьму, чтобы вызволить брата, осуждённого за убийство."},
+  {id:46, t:"Ганнибал",                y:2013, tp:"series", sc:8.5, g:["Триллер","Ужасы"],    d:"Б. Фуллер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/fAuSMElcVlAEMvnqwDagOKOMQSK.jpg", yt:"iCCbj76E-IU", desc:"Ранние годы отношений агента Уилла Грэма и Ганнибала Лектера."},
+  {id:47, t:"Дюна: Часть вторая",      y:2024, tp:"film",   sc:8.5, g:["Sci-Fi","Приключения"],d:"Д. Вильнёв",      dur:"2ч 46мин",    p:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", yt:"Way9Dexny3w", desc:"Пол Атрейдес объединяется с фрименами против врагов своей семьи."},
+  {id:48, t:"Сияние",                  y:1980, tp:"film",   sc:8.4, g:["Ужасы","Триллер"],    d:"С. Кубрик",       dur:"2ч 26мин",    p:"https://image.tmdb.org/t/p/w500/xazWoLealQwEgqZ89MLZklLZD3k.jpg", yt:"5Cb3ik6zP2I", desc:"Писатель с семьёй зимует в горном отеле и постепенно теряет рассудок."},
+  {id:49, t:"Джокер",                  y:2019, tp:"film",   sc:8.4, g:["Триллер","Драма"],    d:"Т. Филлипс",      dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg", yt:"zAGVQLHvwOY", desc:"Неудачливый комик превращается в культового злодея Готэма."},
+  {id:50, t:"Чужой",                   y:1979, tp:"film",   sc:8.4, g:["Sci-Fi","Ужасы"],     d:"Ридли Скотт",     dur:"1ч 57мин",    p:"https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg", yt:"LjLamj-b0I8", desc:"Экипаж космического корабля сталкивается со смертоносным ксеноморфом."},
+  {id:51, t:"Мстители: Финал",         y:2019, tp:"film",   sc:8.4, g:["Экшн","Sci-Fi"],      d:"Братья Руссо",    dur:"3ч 1мин",     p:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg", yt:"TcMBFSGVi1c", desc:"Мстители предпринимают последнюю попытку обратить Щелчок Таноса."},
+  {id:52, t:"Рассказ служанки",        y:2017, tp:"series", sc:8.4, g:["Sci-Fi","Драма"],     d:"Б. Миллер",       dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/bFpd9tyeGGDDRGMkNiCFhzHMEQj.jpg", yt:"CTv7sTgJn6M", desc:"Антиутопия о теократическом обществе, где женщин превратили в инкубаторы."},
+10:08
+{id:53, t:"Бесстыдники",             y:2011, tp:"series", sc:8.4, g:["Комедия","Драма"],    d:"Д. Уэллс",        dur:"11 сезонов",  p:"https://image.tmdb.org/t/p/w500/oMaIfKKwRzA7PFKHGRsMJDJDkgv.jpg", yt:"rJ2x2qXR3w4", desc:"Многодетная семья Галлагеров выживает в трущобах Чикаго."},
+  {id:54, t:"Любовь. Смерть. Роботы", y:2019, tp:"series", sc:8.4, g:["Аниме","Sci-Fi"],     d:"Тим Миллер",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/hpWGSaU6N4dTt5xb0mvllNB8Z9a.jpg", yt:"wvYkHjEbBbE", desc:"Антология анимационных короткометражек разных стилей и жанров."},
+  {id:55, t:"Озарк",                   y:2017, tp:"series", sc:8.4, g:["Криминал","Драма"],   d:"Б. Дюбюк",        dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/mT9Rm4bXwFqLJYPfHLF9bCFxJnm.jpg", yt:"N5X23YkpyaM", desc:"Финансист отмывает деньги для мексиканского картеля в Озарке."},
+  {id:56, t:"Апокалипсис сегодня",     y:1979, tp:"film",   sc:8.4, g:["Война","Драма"],      d:"Ф.Ф. Коппола",    dur:"2ч 33мин",    p:"https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg", yt:"TGSMcDQSdwI", desc:"Капитан армии США ищет в джунглях загадочного полковника Курца."},
+  {id:57, t:"Дом дракона",             y:2022, tp:"series", sc:8.4, g:["Фэнтези","Драма"],    d:"М. Сапочник",     dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/t9nyF3r0WAlJ7Kr6xcRYI4jr9jm.jpg", yt:"DotnJ7tTA34", desc:"Гражданская война Таргариенов за 200 лет до Игры престолов."},
+  {id:58, t:"Андор",                   y:2022, tp:"series", sc:8.4, g:["Sci-Fi","Драма"],     d:"Тони Гилрой",     dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/59SVNwLfoMnZPPB6ukW6dlPxAdI.jpg", yt:"0VqbRXka65Y", desc:"История о зарождении Повстанческого Альянса. Зрелая история мира Звёздных войн."},
+  {id:59, t:"Форс-мажоры",             y:2011, tp:"series", sc:8.4, g:["Драма","Комедия"],    d:"Аарон Корш",      dur:"9 сезонов",   p:"https://image.tmdb.org/t/p/w500/iP5BfwMWMKqgFxABpbwoCWXqiNA.jpg", yt:"2v8HHnxwGKo", desc:"Гений-юрист без диплома скрывает тайну, работая в крупной нью-йоркской фирме."},
+  {id:60, t:"Реквием по мечте",        y:2000, tp:"film",   sc:8.3, g:["Драма"],              d:"Д. Аронофски",    dur:"1ч 42мин",    p:"https://image.tmdb.org/t/p/w500/nOd6vjEmzCT0k4VYqsA2hwyi87C.jpg", yt:"2PogFRMNFwI", desc:"Истории наркотической зависимости, разрушающей жизни четырёх человек."},
+  {id:61, t:"Схватка",                 y:1995, tp:"film",   sc:8.3, g:["Криминал","Триллер"], d:"М. Манн",         dur:"2ч 50мин",    p:"https://image.tmdb.org/t/p/w500/zMVlbFGFKLFBheFtT4VsPcFHVeG.jpg", yt:"AUg3EHWpUqw", desc:"Легендарное противостояние копа и грабителя, удивительно похожих друг на друга."},
+  {id:62, t:"2001: Космическая одиссея",y:1968,tp:"film",   sc:8.3, g:["Sci-Fi"],             d:"С. Кубрик",       dur:"2ч 29мин",    p:"https://image.tmdb.org/t/p/w500/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg", yt:"oR_e9y-bka0", desc:"Путешествие на Юпитер и природа человеческой эволюции."},
+  {id:63, t:"Красота по-американски",  y:1999, tp:"film",   sc:8.3, g:["Драма","Комедия"],    d:"С. Мендес",       dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/wby9315QzKEwLgqpEkBfCyWwncp.jpg", yt:"9VANAMr2K5g", desc:"Средний американец переживает кризис среднего возраста."},
+  {id:64, t:"Топ Ган: Мэверик",        y:2022, tp:"film",   sc:8.3, g:["Экшн","Драма"],       d:"Дж. Косински",    dur:"2ч 10мин",    p:"https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg", yt:"giXco2jaZ_4", desc:"Лётчик Мэверик готовит молодых пилотов к опасной миссии."},
+  {id:65, t:"Рипли",                   y:2024, tp:"series", sc:8.3, g:["Криминал","Нуар"],    d:"С. Зэйлян",       dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/lCIXLTpzqZXEWOJm7IKBmKJe0g3.jpg", yt:"AxjmJx0DKSI", desc:"Мошенник Том Рипли в Италии 1960-х строит новую идентичность."},
+10:08
+{id:66, t:"Три билборда",            y:2017, tp:"film",   sc:8.1, g:["Драма","Комедия"],    d:"М. МакДона",      dur:"1ч 55мин",    p:"https://image.tmdb.org/t/p/w500/sC5LV3C6RILEBvPyX5m2oJpwD8x.jpg", yt:"kEHGoHjHp0s", desc:"Мать требует расследования убийства дочери с помощью трёх провокационных билбордов."},
+  {id:67, t:"Безумный Макс: Дорога ярости",y:2015,tp:"film",sc:8.1,g:["Экшн","Sci-Fi"],      d:"Дж. Миллер",      dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg", yt:"hEJnMQG9ev8", desc:"В постапокалиптической пустыне Макс помогает женщинам бежать от тирана."},
+  {id:68, t:"Звонок незнакомца",       y:2024, tp:"series", sc:8.1, g:["Триллер","Мистерия"], d:"Харлан Кобен",    dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/kPjlYJFeDqxTbHZJkSKkJOtXWIY.jpg", yt:"FXaTAXqoMF0", desc:"Незнакомец появляется в городке и раскрывает тайны жителей."},
+  {id:69, t:"Таксист",                 y:1976, tp:"film",   sc:8.2, g:["Драма","Криминал"],   d:"М. Скорсезе",     dur:"1ч 54мин",    p:"https://image.tmdb.org/t/p/w500/ekstpH614fwDX8DUln1a2Opz0N8.jpg", yt:"UKMFToGaFNA", desc:"Ветеран Вьетнама работает таксистом и решает очистить Нью-Йорк от скверны."},
+  {id:70, t:"Волк с Уолл-стрит",       y:2013, tp:"film",   sc:8.2, g:["Биография","Комедия"],d:"М. Скорсезе",     dur:"3ч",          p:"https://image.tmdb.org/t/p/w500/34m2tygAYBGqA9MXKhRDtzYd4IB.jpg", yt:"iszwuX1AK6A", desc:"Восхождение и падение биржевого мошенника Джордана Белфорта."},
+  {id:71, t:"Ла Каса де Папель",       y:2017, tp:"series", sc:8.2, g:["Криминал","Триллер"], d:"Алекс Пина",      dur:"5 частей",    p:"https://image.tmdb.org/t/p/w500/reEMJA1E1c6SgLDMtHFGhOmHRxv.jpg", yt:"htWpbfQjYK4", desc:"Профессор планирует ограбление Монетного двора Испании."},
+  {id:72, t:"Монти Пайтон и Грааль",   y:1975, tp:"film",   sc:8.2, g:["Комедия","Пародия"],  d:"Терри Гиллиам",   dur:"1ч 31мин",    p:"https://image.tmdb.org/t/p/w500/55FTcBgKUhEWxSEPhWNSoPlBGPl.jpg", yt:"tPFHR21BqQk", desc:"Абсурдное путешествие короля Артура и рыцарей в поисках Священного Грааля."},
+  {id:73, t:"Ходячие мертвецы",        y:2010, tp:"series", sc:8.2, g:["Ужасы","Драма"],      d:"Ф. Дарабонт",     dur:"11 сезонов",  p:"https://image.tmdb.org/t/p/w500/n4ycOakOXFn3r9oaBGAYJhFNLqL.jpg", yt:"Du15GP9KI1M", desc:"Выжившие пытаются существовать в мире, захваченном зомби."},
+  {id:74, t:"Ведьмак",                 y:2019, tp:"series", sc:8.2, g:["Фэнтези","Экшн"],     d:"Л. Хиссрик",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/cZ0d3rtvXPVvuiX22sP79K3Hmjz.jpg", yt:"ndl7BEKnbBY", desc:"Геральт из Ривии ищёт своё место в мире, где люди опаснее монстров."},
+  {id:75, t:"Хорошее место",           y:2016, tp:"series", sc:8.2, g:["Комедия","Фантастика"],d:"Майкл Шур",      dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/kqxFCvPGFCGPgG2IIxHRiYPw23G.jpg", yt:"RyMSN_DTBRE", desc:"Женщина попадает на небеса по ошибке. Комедия о морали и смысле жизни."},
+  {id:76, t:"Острые предметы",         y:2018, tp:"series", sc:8.0, g:["Триллер","Драма"],    d:"Ж.-М. Валле",     dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/mMSobMUScqvbYVEQSj6JFQ0fOIW.jpg", yt:"BZbFJkS-kZ4", desc:"Журналистка возвращается в родной городок расследовать исчезновение девочек."},
+  {id:77, t:"Пришествие",              y:2016, tp:"film",   sc:7.9, g:["Sci-Fi","Драма"],     d:"Д. Вильнёв",      dur:"1ч 56мин",    p:"https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3dsFzBh7r5E.jpg", yt:"tFMo3UJ4B4g", desc:"Лингвистка пытается установить контакт с инопланетянами, прилетевшими на Землю."},
+  {id:78, t:"Жизнь Пи",                y:2012, tp:"film",   sc:7.9, g:["Приключения","Драма"],d:"Энг Ли",          dur:"2ч 7мин",     p:"https://image.tmdb.org/t/p/w500/lBLFiJcPSy6JA0oZq7wCpCp2k3n.jpg", yt:"1p8m5ZMasPM", desc:"Юноша выживает в океане на шлюпке вместе с бенгальским тигром."},
+10:08
+{id:79, t:"Падение дома Ашеров",     y:2023, tp:"series", sc:7.9, g:["Ужасы","Мистерия"],   d:"М. Флэнаган",     dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/53wr7EwGtB53lkAlScSBSFTr0bR.jpg", yt:"HmTknsSL7GI", desc:"Гибель наследников фармацевтической династии раскрывает тёмные секреты."},
+  {id:80, t:"Почти знаменит",          y:2000, tp:"film",   sc:7.9, g:["Биография","Комедия"],d:"К. Кроу",         dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/c4AugCHfnmJfkMM1Gi1e6Vt6Lay.jpg", yt:"HnEMlg6WMQo", desc:"Юный журналист путешествует с рок-группой для статьи в Rolling Stone."},
+  {id:81, t:"Тёмные начала",           y:2019, tp:"series", sc:7.9, g:["Фэнтези","Приключения"],d:"Дж. Торн",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/bBSLpIzfmBSEj25tqGdv3i1xzD6.jpg", yt:"jxIWEeVBi_M", desc:"Девочка в параллельном мире раскрывает правду о природе мироздания."},
+  {id:82, t:"Человек с Земли",         y:2007, tp:"film",   sc:7.9, g:["Sci-Fi","Драма"],     d:"Р. Шенкман",      dur:"1ч 27мин",    p:"https://image.tmdb.org/t/p/w500/i8FNFCoLUC1YqnEuHT3XMWxT0k.jpg", yt:"8zB3bqn4eSk", desc:"Профессор заявляет, что ему 14 000 лет и он был свидетелем всей истории."},
+  {id:83, t:"Бегущий по лезвию 2049", y:2017, tp:"film",   sc:8.0, g:["Sci-Fi","Нуар"],      d:"Д. Вильнёв",      dur:"2ч 44мин",    p:"https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg", yt:"gCcx85zbxz4", desc:"Офицер-репликант обнаруживает секрет, способный потрясти общество."},
+  {id:84, t:"Дюна",                    y:2021, tp:"film",   sc:8.0, g:["Sci-Fi","Приключения"],d:"Д. Вильнёв",      dur:"2ч 35мин",    p:"https://image.tmdb.org/t/p/w500/d5NXSklpcuveUsNUBivR0zIopFm.jpg", yt:"8g18jFHCLXk", desc:"Юный аристократ прибывает на пустынную планету, богатую спайсом."},
+  {id:85, t:"Пираты Карибского моря",  y:2003, tp:"film",   sc:8.0, g:["Приключения","Фэнтези"],d:"Г. Вербински", dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/z8onk7LV9Mmj6xoLqUBjFtAP3oF.jpg", yt:"naQr0uTrH_s", desc:"Пират Джек Воробей отправляется на поиски Чёрной жемчужины."},
+  {id:86, t:"Ла-Ла Ленд",              y:2016, tp:"film",   sc:8.0, g:["Мюзикл","Романтика"],  d:"Д. Шазелл",       dur:"2ч 8мин",    p:"https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg", yt:"0pdqf4P9MB8", desc:"Джазовый музыкант и актриса влюбляются в Лос-Анджелесе, преследуя мечты."},
+  {id:87, t:"Игра в кальмара",         y:2021, tp:"series", sc:8.0, g:["Триллер","Sci-Fi"],   d:"Хван Дон-хёк",    dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93X2Fe7HiBVOBh.jpg", yt:"oqxAJKy0ii4", desc:"Люди с долгами участвуют в смертельных детских играх ради денежного приза."},
+  {id:88, t:"Олень в мечте",           y:2023, tp:"series", sc:8.0, g:["Драма","Триллер"],    d:"Ричард Гэдд",     dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/xPBKVrVjf8nhysGJFu6tHU3X1mo.jpg", yt:"Z_VKFR5tFbs", desc:"Стендап-комик становится жертвой преследования. Тяжёлая и важная история."},
+  {id:89, t:"Запах женщины",           y:1992, tp:"film",   sc:8.0, g:["Драма"],              d:"М. Брест",        dur:"2ч 37мин",    p:"https://image.tmdb.org/t/p/w500/f9ByGNKT4LkwNMkOOmXCPUWHNN9.jpg", yt:"aVxgcScEWIQ", desc:"Слепой офицер и студент отправляются в незабываемое путешествие в Нью-Йорк."},
+  {id:90, t:"Мстители",                y:2012, tp:"film",   sc:8.0, g:["Экшн","Sci-Fi"],      d:"Дж. Уидон",       dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24zEafoG99TeDo.jpg", yt:"eOrNdBpU9M8", desc:"Команда супергероев объединяется против Локи и его армии."},
+  {id:91, t:"Джентльмены",             y:2019, tp:"film",   sc:7.8, g:["Криминал","Комедия"], d:"Гай Ричи",        dur:"1ч 53мин",    p:"https://image.tmdb.org/t/p/w500/jtrhTYB7xSrJxR1vusu99nvnZ1g.jpg", yt:"Ify9S7hj480", desc:"Наркобарон продаёт свою империю в Лондоне — и начинается хаос."},
+10:08
+{id:92, t:"Аватар",                  y:2009, tp:"film",   sc:7.8, g:["Sci-Fi","Фэнтези"],   d:"Дж. Кэмерон",     dur:"2ч 42мин",    p:"https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg", yt:"5PSNL1qE6VY", desc:"Морпех управляет аватаром на планете Пандора и встаёт на сторону её обитателей."},
+  {id:93, t:"Мальчишник в Вегасе",     y:2009, tp:"film",   sc:7.7, g:["Комедия"],            d:"Т. Филлипс",      dur:"1ч 40мин",    p:"https://image.tmdb.org/t/p/w500/uluhlXubGu1VxU63boQTfBxQRPp.jpg", yt:"tcdUhdOlz9M", desc:"Друзья просыпаются в Вегасе без воспоминаний и без жениха."},
+  {id:94, t:"Социальная сеть",         y:2010, tp:"film",   sc:7.7, g:["Биография","Драма"],  d:"Д. Финчер",       dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg", yt:"lB95KLmpLR4", desc:"История создания Facebook — история предательства и миллиардов."},
+  {id:95, t:"Гравитация",              y:2013, tp:"film",   sc:7.7, g:["Sci-Fi","Триллер"],   d:"А. Куарон",       dur:"1ч 31мин",    p:"https://image.tmdb.org/t/p/w500/3hANUhGNBiCkPfG0TS3y1aHCFND.jpg", yt:"ox1Uq2mddDk", desc:"Два астронавта пытаются выжить в открытом космосе после катастрофы."},
+  {id:96, t:"Уэнсдэй",                 y:2022, tp:"series", sc:7.7, g:["Мистерия","Комедия"], d:"Тим Бёртон",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg", yt:"Di310ZS9scc", desc:"Уэнсдэй Аддамс раскрывает сверхъестественные тайны академии Невермор."},
+  {id:97, t:"Однажды в Голливуде",     y:2019, tp:"film",   sc:7.6, g:["Драма","Комедия"],    d:"К. Тарантино",    dur:"2ч 41мин",    p:"https://image.tmdb.org/t/p/w500/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg", yt:"ELeMaP8EPAA", desc:"Стареющий актёр наблюдает за закатом эпохи Голливуда в 1969 году."},
+  {id:98, t:"Анора",                   y:2024, tp:"film",   sc:7.8, g:["Романтика","Драма"],  d:"Ш. Бейкер",       dur:"2ч 19мин",    p:"https://image.tmdb.org/t/p/w500/ihzSjFalcqfE7FQdHk54iOCLIyH.jpg", yt:"6tGHFE1aMa4", desc:"Стриптизёрша выходит замуж за сына олигарха — семья летит разбираться."},
+  {id:99, t:"Аватар: Путь воды",       y:2022, tp:"film",   sc:7.6, g:["Sci-Fi","Фэнтези"],   d:"Дж. Кэмерон",     dur:"3ч 12мин",    p:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9ggmC.jpg", yt:"d9MyW72ELq0", desc:"Семья Салли сражается со старыми угрозами среди народа воды на Пандоре."},
+  {id:100,t:"Американские боги",       y:2017, tp:"series", sc:7.8, g:["Фэнтези","Драма"],    d:"Б. Фуллер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/v0BNuEu6U8vmWrxhfHHfNbAYa31.jpg", yt:"FcJ35E0R7yY", desc:"Бывший заключённый втягивается в войну между древними и новыми богами Америки."},
+  {id:101,t:"Ирландец",                y:2019, tp:"film",   sc:7.8, g:["Криминал","Биография"],d:"М. Скорсезе",    dur:"3ч 29мин",    p:"https://image.tmdb.org/t/p/w500/mbm8k3GFhXS0Rock3M7GEfm5GsU.jpg", yt:"RS3aHkkfuEY", desc:"Наёмный убийца рассказывает о своих связях с мафией и Хоффой."},
+  {id:102,t:"Субстанция",              y:2024, tp:"film",   sc:7.3, g:["Ужасы","Sci-Fi"],     d:"К. Фаржа",        dur:"2ч 21мин",    p:"https://image.tmdb.org/t/p/w500/lqoMzCcZYEFK729d6qzt349fB4o.jpg", yt:"MjHgFHEuHtE", desc:"Звезда вводит вещество, создающее улучшенную копию её самой."},
+  {id:103,t:"Конклав",                 y:2024, tp:"film",   sc:7.4, g:["Триллер","Драма"],    d:"Э. Бергер",       dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/m9TtKqlLShgNB79LQdKCEApJDlH.jpg", yt:"mVSJXEEcYBE", desc:"Кардиналы избирают нового Папу — и начинается смертельная интрига."},
+  {id:104,t:"Тихий омут",              y:2018, tp:"film",   sc:7.5, g:["Ужасы","Sci-Fi"],     d:"Дж. Красински",   dur:"1ч 30мин",    p:"https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg", yt:"WR7cc5t7tv8", desc:"Семья выживает там, где монстры охотятся на звук."},
+10:08
+{id:105,t:"Мальчик в полосатой пижаме",y:2008,tp:"film", sc:7.8, g:["Война","Драма"],       d:"М. Херман",       dur:"1ч 34мин",    p:"https://image.tmdb.org/t/p/w500/vvhKVxQGEiPRmOH3HBLD4mPFd0V.jpg", yt:"hURYPJqpKoE", desc:"Сын офицера дружит с еврейским мальчиком по другую сторону забора концлагеря."},
+  {id:106,t:"Великий Гэтсби",          y:2013, tp:"film",   sc:7.2, g:["Романтика","Драма"],  d:"Б. Лурман",       dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/c2SQMd00HLSGTPbcgbBeTqDejPE.jpg", yt:"O0lKXMbzqxw", desc:"Загадочный миллионер Гэтсби томится по потерянной любви."},
+  {id:107,t:"Дьявол носит Prada",      y:2006, tp:"film",   sc:6.9, g:["Комедия","Драма"],    d:"Д. Франкель",     dur:"1ч 49мин",    p:"https://image.tmdb.org/t/p/w500/iCmVyEcZHhpBCBMmPvV4vdlHmJR.jpg", yt:"GcS7KoF0jHs", desc:"Выпускница устраивается ассистентом к жестокой главреду модного журнала."},
+  {id:108,t:"Трон: Наследие",          y:2010, tp:"film",   sc:6.8, g:["Sci-Fi","Экшн"],      d:"Дж. Космин",      dur:"2ч 5мин",     p:"https://image.tmdb.org/t/p/w500/vuifSABRpSnxCAOxEnWpNbZSXpp.jpg", yt:"3pyk13eq37Q", desc:"Сын создателя цифрового мира ищет отца в виртуальной реальности."},
+  {id:109,t:"Детектив Пикачу",         y:2019, tp:"film",   sc:6.5, g:["Приключения","Комедия"],d:"Р. Леттерман",   dur:"1ч 44мин",    p:"https://image.tmdb.org/t/p/w500/9YMnUmNKvWBFpSHyuKWm8NMkKd4.jpg", yt:"1roy4o4tqQM", desc:"Молодой человек ищет пропавшего отца вместе с говорящим Пикачу."},
+  {id:110,t:"Американский папаша",     y:2005, tp:"series", sc:7.3, g:["Анимация","Комедия"], d:"С. Макфарлейн",   dur:"18 сезонов",  p:"https://image.tmdb.org/t/p/w500/8H3oJ3bMHaRj2i0GJSvRBGVNMSk.jpg", yt:"1nfMGnkkrOs", desc:"Агент ЦРУ пытается поддерживать образ идеальной американской семьи."},
+  {id:111,t:"Властелин колец: Кольца власти",y:2022,tp:"series",sc:6.9,g:["Фэнтези"],         d:"Дж.Д. Пэйн",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/mYLOqiStMxDK3fYZFirgrMt8z5d.jpg", yt:"Nlwr2bxOZaA", desc:"Второй Век Средиземья: ковка колец власти и падение Нуменора."},
+  {id:112,t:"Номадленд",               y:2020, tp:"film",   sc:7.4, g:["Драма"],              d:"Хлоя Чжао",       dur:"1ч 48мин",    p:"https://image.tmdb.org/t/p/w500/okMFaFszyGjOaRCMhL0KFVW3J6r.jpg", yt:"6sxCFZ8_d84", desc:"Женщина после потери дома путешествует по американскому Западу в фургоне."},
+  {id:113,t:"Алита: Боевой ангел",     y:2019, tp:"film",   sc:7.3, g:["Sci-Fi","Экшн"],      d:"Р. Родригес",      dur:"2ч 2мин",    p:"https://image.tmdb.org/t/p/w500/7lhS1BPBM4SfTHQKREkl4kBpzaM.jpg", yt:"w7pYhpJaYW4", desc:"Доктор возвращает к жизни кибернетический организм — оказывается, она легендарный воин."},
+  {id:114,t:"Знакомьтесь, Джо Блэк",  y:1998, tp:"film",   sc:7.3, g:["Романтика","Драма"],  d:"М. Брест",        dur:"3ч 2мин",     p:"https://image.tmdb.org/t/p/w500/bPQINLpMJT5u5pf0T4bFBBfNRbN.jpg", yt:"KdHFQnCqQiA", desc:"Смерть принимает человеческий облик и влюбляется в дочь магната."},
+  {id:115,t:"Вспомнить всё",           y:1990, tp:"film",   sc:7.5, g:["Sci-Fi","Экшн"],      d:"П. Верхувен",     dur:"1ч 53мин",    p:"https://image.tmdb.org/t/p/w500/yIJoaLTQ1l0EJVv9MXIpbLFBfEj.jpg", yt:"Qw_bCc_MxEU", desc:"Рабочий узнаёт, что его воспоминания поддельны — заговор на Марсе."},
+  {id:116,t:"Кловерфилд",              y:2008, tp:"film",   sc:7.0, g:["Ужасы","Sci-Fi"],     d:"М. Ривз",         dur:"1ч 25мин",    p:"https://image.tmdb.org/t/p/w500/f44RoM4tCw6OjCHMqEDhOqEhiHR.jpg", yt:"P4EeVGMm_UM", desc:"Жители Нью-Йорка снимают на камеру нашествие монстра."},
+  {id:117,t:"Игра Молли",              y:2017, tp:"film",   sc:7.4, g:["Биография","Триллер"],d:"А. Соркин",        dur:"2ч 20мин",    p:"https://image.tmdb.org/t/p/w500/7vfr5A2IIJrGMQKiSEFChBcLIr2.jpg", yt:"Gb8hQWl5mI0", desc:"Бывшая лыжница организует самый дорогой нелегальный покер в истории."},
+10:08
+{id:118,t:"Мальчишник в Вегасе 2",  y:2011, tp:"film",   sc:6.4, g:["Комедия"],            d:"Т. Филлипс",      dur:"1ч 42мин",    p:"https://image.tmdb.org/t/p/w500/wJ9DgRUk5OEHaWlBEFbTqjNFvE1.jpg", yt:"9GZfpP9vOCQ", desc:"Та же компания — но теперь катастрофа разворачивается в Бангкоке."},
+  {id:119,t:"Побег из Нью-Йорка",      y:1981, tp:"film",   sc:7.1, g:["Sci-Fi","Экшн"],      d:"Дж. Карпентер",   dur:"1ч 39мин",    p:"https://image.tmdb.org/t/p/w500/oJzc7z4lSG1Ky5EVqbVVh7iOQ9O.jpg", yt:"qOCjdE2DQbc", desc:"В будущем весь Манхэттен — тюрьма. Наёмник должен спасти президента."},
+  {id:120,t:"Апокалипсис",             y:2009, tp:"film",   sc:6.2, g:["Фэнтези","Приключения"],d:"Р. Родригес",    dur:"1ч 49мин",    p:"https://image.tmdb.org/t/p/w500/yH71Rjh01usnCHtXUXtTpFkXm1l.jpg", yt:"9kU3gg0g6JA", desc:"Воин ацтекского племени проходит опасный путь, чтобы спасти семью от захватчиков."},
+];
+
+// ── STATE ──
+var fType='all', fGenre='', sortBy='score', openId=null, uRating=0;
+var allComments={};
+
+function getData(){
+  var d=MOVIES.slice();
+  if(fType==='film')   d=d.filter(function(m){return m.tp==='film';});
+  if(fType==='series') d=d.filter(function(m){return m.tp==='series';});
+  if(fGenre)           d=d.filter(function(m){return m.g.indexOf(fGenre)>=0;});
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  if(q) d=d.filter(function(m){return m.t.toLowerCase().indexOf(q)>=0 || m.g.some(function(x){return x.toLowerCase().indexOf(q)>=0;});});
+  if(sortBy==='score') d.sort(function(a,b){return b.sc-a.sc;});
+  if(sortBy==='year')  d.sort(function(a,b){return b.y-a.y;});
+  if(sortBy==='title') d.sort(function(a,b){return a.t.localeCompare(b.t,'ru');});
+  return d;
+}
+
+function starsH(sc){
+  var n=Math.round(sc/2),h='';
+  for(var i=0;i<5;i++) h+='<span class="s'+(i<n?' on':'')+'">★</span>';
+  return h;
+}
+
+function render(){
+  var data=getData();
+  document.getElementById('lbl').textContent='Найдено — '+data.length+' результатов';
+  document.getElementById('sf').textContent=MOVIES.filter(function(m){return m.tp==='film';}).length;
+  document.getElementById('ss').textContent=MOVIES.filter(function(m){return m.tp==='series';}).length;
+  var g=document.getElementById('grid');
+  g.innerHTML='';
+  for(var i=0;i<data.length;i++){
+    var m=data[i];
+    var c=document.createElement('div');
+    c.className='card';
+    c.setAttribute('data-id',m.id);
+    var delay=Math.min(i*0.022,0.9);
+    c.style.animationDelay=delay+'s';
+    c.innerHTML=
+      '<div class="pbox">'+
+        '<img class="pimg" src="'+m.p+'" alt="'+m.t+'" loading="lazy" '+
+          'onerror="this.style.display=\'none\';this.parentNode.querySelector(\'.pskel\').style.display=\'flex\'">'+
+        '<div class="pskel" style="display:none">'+
+          '<div class="pskel-yr">'+m.y+'</div>'+
+          '<div class="pskel-ttl">'+m.t+'</div>'+
+        '</div>'+
+        '<div class="ov"></div>'+
+        '<div class="playic"></div>'+
+      '</div>'+
+      '<div class="rnk">#'+(i+1)+'</div>'+
+      '<span class="tbadge '+(m.tp==='film'?'tf':'ts')+'">'+(m.tp==='film'?'ФИЛЬМ':'СЕРИАЛ')+'</span>'+
+      '<div class="cinfo">'+
+        '<div class="ct">'+m.t+'</div>'+
+        '<div class="cm">'+m.y+' · '+m.d+'</div>'+
+        '<div class="csc"><div class="cst">'+starsH(m.sc)+'</div><span class="cn">'+m.sc+'</span></div>'+
+        '<div class="ctg">'+m.g.slice(0,2).map(function(x){return '<span class="tg">'+x+'</span>';}).join('')+'</div>'+
+      '</div>';
+    (function(id){c.onclick=function(){openModal(id);};})(m.id);
+    g.appendChild(c);
+  }
+}
+
+function openModal(id){
+  var m=null;
+  for(var i=0;i<MOVIES.length;i++){if(MOVIES[i].id===id){m=MOVIES[i];break;}}
+  if(!m) return;
+  openId=id; uRating=0;
+  document.querySelectorAll('.rs').forEach(function(b){b.classList.remove('on');});
+
+  document.getElementById('vpbg').src =m.p||'';
+  document.getElementById('vpctr').src=m.p||'';
+  document.getElementById('mth').src  =m.p||'';
+10:08
+document.getElementById('vpbg').style.opacity ='1';
+  document.getElementById('vpctr').style.opacity='1';
+
+  var vz=document.getElementById('vzone');
+  var old=vz.querySelector('iframe');
+  if(old) vz.removeChild(old);
+  document.getElementById('vov').style.display='';
+  vz.setAttribute('data-yt', m.yt||'');
+
+  document.getElementById('mttl').textContent=m.t;
+  document.getElementById('mmeta').textContent=m.y+' · '+m.d+' · '+m.dur;
+  document.getElementById('mscr').textContent=m.sc;
+  document.getElementById('mdesc').textContent=m.desc;
+  document.getElementById('mgtags').innerHTML=m.g.map(function(x){return '<span class="mgtag">'+x+'</span>';}).join('');
+
+  renderComments(id);
+  document.getElementById('cname').value='';
+  document.getElementById('ctxt').value='';
+  document.getElementById('bk').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function playTrailer(){
+  var vz=document.getElementById('vzone');
+  var tid=vz.getAttribute('data-yt');
+  if(!tid) return;
+  document.getElementById('vov').style.display='none';
+  document.getElementById('vpbg').style.opacity='0';
+  document.getElementById('vpctr').style.opacity='0';
+  var iframe=document.createElement('iframe');
+  iframe.className='mifr';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+tid+'?autoplay=1&rel=0';
+  iframe.setAttribute('allow','autoplay; fullscreen');
+  iframe.allowFullscreen=true;
+  vz.appendChild(iframe);
+}
+
+function bgClose(e){if(e.target===document.getElementById('bk')) closeModal();}
+function closeModal(){
+  document.getElementById('bk').classList.remove('open');
+  var vz=document.getElementById('vzone');
+  var iframe=vz.querySelector('iframe');
+  if(iframe) vz.removeChild(iframe);
+  document.getElementById('vov').style.display='';
+  document.getElementById('vpbg').style.opacity='1';
+  document.getElementById('vpctr').style.opacity='1';
+  document.body.style.overflow='';
+}
+
+function renderComments(id){
+  var el=document.getElementById('clist');
+  var cs=allComments[id]||[];
+  if(!cs.length){el.innerHTML='<div class="no-c">Будьте первым! ✦</div>';return;}
+  el.innerHTML=cs.map(function(c){
+    return '<div class="citem">'+
+      '<div class="chead"><span class="cauthor">'+esc(c.n)+'</span><span class="cdate">'+c.dt+'</span></div>'+
+      '<div class="cstars">'+'★'.repeat(c.r)+'☆'.repeat(5-c.r)+'</div>'+
+      '<div class="ctxt">'+esc(c.txt)+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function setR(v){
+  uRating=v;
+  document.querySelectorAll('.rs').forEach(function(b){
+    b.classList.toggle('on', parseInt(b.getAttribute('data-v'))<=v);
+  });
+}
+
+function addComment(){
+  var name=document.getElementById('cname').value.trim();
+  var txt=document.getElementById('ctxt').value.trim();
+  if(!name||!txt){alert('Введите имя и текст');return;}
+  if(!uRating){alert('Поставьте оценку ★');return;}
+  if(!allComments[openId]) allComments[openId]=[];
+  var dt=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  allComments[openId].unshift({n:name,txt:txt,r:uRating,dt:dt});
+  renderComments(openId);
+  document.getElementById('cname').value='';
+  document.getElementById('ctxt').value='';
+  setR(0);
+}
+
+function setType(t,btn){
+  fType=t; fGenre='';
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('on');});
+  var map={'all':'fb0','film':'fb1','series':'fb2'};
+  var el=document.getElementById(map[t]);
+  if(el) el.classList.add('on');
+  render();
+}
+
+function setGenre(g){
+  fGenre=(fGenre===g)?'':g;
+  render();
+}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape') closeModal();});
+
+// START
+render();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMATICA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0a0c;--surf:#111116;--card:#17171e;--bord:#252535;
+  --gold:#c9a84c;--gold2:#e8c97a;--red:#b02020;--blue:#1a4e8a;
+  --text:#e0dbd2;--muted:#55515c;
+}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+position:sticky;top:0;z-index:200;
+background:rgba(10,10,12,.97);
+border-bottom:1px solid var(–bord);
+padding:0 28px;
+display:flex;align-items:center;justify-content:space-between;
+height:58px;gap:16px;
+}
+.logo{
+font-family:Impact,“Arial Black”,sans-serif;
+font-size:1.6rem;letter-spacing:7px;
+color:var(–gold);white-space:nowrap;
+text-shadow:0 0 28px rgba(201,168,76,.35);
+}
+.logo span{color:var(–text);}
+nav{display:flex;gap:14px;flex-wrap:wrap;}
+nav button{
+background:none;border:none;color:var(–muted);
+font-family:monospace;font-size:.66rem;
+letter-spacing:2px;text-transform:uppercase;
+cursor:pointer;padding:3px 0;
+border-bottom:1px solid transparent;
+transition:color .15s,border-color .15s;
+}
+nav button:hover,nav button.active{color:var(–gold);border-bottom-color:var(–gold);}
+
+/* HERO */
+.hero{
+padding:56px 28px 42px;text-align:center;
+background:linear-gradient(180deg,rgba(201,168,76,.05) 0%,transparent 100%);
+border-bottom:1px solid var(–bord);
+}
+.eyebrow{
+font-family:monospace;font-size:.62rem;letter-spacing:5px;
+color:var(–gold);text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{
+font-family:Impact,“Arial Black”,sans-serif;
+font-size:clamp(2.2rem,6vw,5rem);
+letter-spacing:4px;line-height:.95;
+color:var(–text);margin-bottom:14px;
+}
+.hero h1 em{color:var(–gold);font-style:italic;font-family:Georgia,serif;}
+.hero p{font-size:1.05rem;color:var(–muted);font-style:italic;max-width:460px;margin:0 auto;line-height:1.7;}
+
+/* STATS */
+.stats{
+display:flex;justify-content:center;gap:44px;flex-wrap:wrap;
+padding:15px 28px;
+background:var(–surf);border-bottom:1px solid var(–bord);
+margin-bottom:28px;
+}
+.stat{text-align:center;}
+.stat b{
+font-family:Impact,sans-serif;font-size:1.8rem;
+color:var(–gold);letter-spacing:2px;display:block;
+}
+.stat span{
+font-family:monospace;font-size:.58rem;
+letter-spacing:2px;color:var(–muted);text-transform:uppercase;
+}
+
+/* CONTROLS */
+.controls{
+padding:0 28px 22px;
+display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+}
+.sw{position:relative;flex:1;min-width:190px;max-width:340px;}
+.sw input{
+width:100%;background:var(–surf);
+border:1px solid var(–bord);border-radius:3px;
+padding:9px 12px 9px 34px;
+color:var(–text);font-family:monospace;font-size:.74rem;
+outline:none;transition:border-color .15s;
+}
+.sw input:focus{border-color:var(–gold);}
+.sw input::placeholder{color:var(–muted);}
+.sw-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(–muted);}
+.fb{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–muted);padding:9px 15px;
+font-family:monospace;font-size:.62rem;
+letter-spacing:1px;text-transform:uppercase;
+cursor:pointer;border-radius:3px;transition:all .15s;
+}
+.fb:hover,.fb.on{background:var(–gold);color:#000;border-color:var(–gold);}
+.ss{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–text);padding:9px 11px;
+font-family:monospace;font-size:.62rem;
+outline:none;cursor:pointer;border-radius:3px;
+}
+
+/* LABEL */
+.lbl{
+display:flex;align-items:center;gap:14px;
+padding:0 28px 18px;
+color:var(–muted);font-family:monospace;
+font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+}
+.lbl::before,.lbl::after{content:’’;flex:1;height:1px;background:var(–bord);}
+
+/* GRID */
+.grid{
+padding:0 28px 70px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+gap:3px;
+}
+
+/* CARD */
+.card{
+background:var(–card);
+position:relative;overflow:hidden;cursor:pointer;
+border:1px solid var(–bord);
+10:08
+transition:transform .25s,box-shadow .25s;
+}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 48px rgba(0,0,0,.75),0 0 0 1px var(–gold);
+z-index:10;
+}
+
+.pbox{width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;background:var(–surf);}
+.pimg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .32s;}
+.card:hover .pimg{transform:scale(1.06);}
+
+.pskel{
+position:absolute;inset:0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#1a1a26,#0e0e18);gap:7px;
+}
+.pskel-yr{font-family:Impact,sans-serif;font-size:2.4rem;color:rgba(255,255,255,.07);letter-spacing:4px;}
+.pskel-ttl{font-family:monospace;font-size:.75rem;color:rgba(255,255,255,.18);letter-spacing:1px;text-align:center;padding:0 10px;line-height:1.3;}
+
+.ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,12,.97) 0%,rgba(10,10,12,.28) 52%,transparent 70%);}
+
+.playic{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:44px;height:44px;
+border:2px solid rgba(255,255,255,.75);border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+opacity:0;transition:opacity .2s,transform .2s;
+background:rgba(0,0,0,.32);
+}
+.playic::after{content:’’;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px;}
+.card:hover .playic{opacity:1;transform:translate(-50%,-50%) scale(1.08);}
+
+.rnk{
+position:absolute;top:8px;left:8px;
+background:rgba(10,10,12,.88);border:1px solid var(–bord);
+font-family:Impact,sans-serif;font-size:.95rem;color:var(–gold);
+padding:2px 8px;letter-spacing:2px;z-index:2;
+}
+.tbadge{
+position:absolute;top:8px;right:8px;
+font-family:monospace;font-size:.5rem;
+letter-spacing:2px;padding:2px 6px;
+text-transform:uppercase;z-index:2;border-radius:2px;
+}
+.tf{background:var(–red);color:#fff;}
+.ts{background:var(–blue);color:#fff;}
+
+.cinfo{position:absolute;bottom:0;left:0;right:0;padding:14px 11px 11px;z-index:2;}
+.ct{font-size:.97rem;font-weight:bold;line-height:1.2;margin-bottom:2px;color:var(–text);}
+.cm{font-family:monospace;font-size:.56rem;color:var(–muted);letter-spacing:1px;margin-bottom:6px;}
+.csc{display:flex;align-items:center;gap:5px;}
+.cst{display:flex;gap:1px;}
+.s{font-size:.64rem;color:var(–muted);}
+.s.on{color:var(–gold);}
+.cn{font-family:Impact,sans-serif;font-size:1.15rem;color:var(–gold);}
+.ctg{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;}
+.tg{font-family:monospace;font-size:.5rem;letter-spacing:1px;padding:1px 5px;border:1px solid var(–bord);color:var(–muted);border-radius:2px;}
+
+/* ═══ MODAL ═══ */
+.bk{
+position:fixed;inset:0;
+background:rgba(0,0,0,.9);
+z-index:500;
+display:none;
+align-items:center;justify-content:center;
+padding:12px;
+}
+.bk.open{display:flex;}
+
+.modal{
+background:var(–card);
+border:1px solid var(–bord);
+max-width:840px;width:100%;
+max-height:92vh;overflow-y:auto;
+position:relative;border-radius:2px;
+}
+
+.mcls{
+position:absolute;top:11px;right:11px;
+background:rgba(10,10,12,.88);border:1px solid var(–bord);
+color:var(–muted);width:30px;height:30px;
+font-size:1rem;cursor:pointer;z-index:10;
+border-radius:2px;display:flex;align-items:center;justify-content:center;
+transition:all .15s;
+}
+.mcls:hover{border-color:var(–gold);color:var(–gold);}
+
+/* video */
+.vzone{width:100%;aspect-ratio:16/9;background:#000;position:relative;overflow:hidden;}
+.vpbg{
+position:absolute;inset:0;width:100%;height:100%;
+object-fit:cover;filter:blur(14px) brightness(.3);transform:scale(1.1);transition:opacity .3s;
+}
+.vpctr{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+height:88%;width:auto;max-width:38%;
+object-fit:contain;box-shadow:0 8px 48px rgba(0,0,0,.9);transition:opacity .3s;
+}
+.vov{
+position:absolute;inset:0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:11px;cursor:pointer;
+}
+.pbig{
+width:64px;height:64px;
+border:3px solid rgba(255,255,255,.9);border-radius:50%;
+10:08
+display:flex;align-items:center;justify-content:center;
+background:rgba(0,0,0,.3);transition:transform .18s,background .18s;
+}
+.pbig::after{content:’’;border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px;}
+.vov:hover .pbig{transform:scale(1.1);background:rgba(201,168,76,.2);}
+.plbl{font-family:Impact,sans-serif;font-size:.88rem;letter-spacing:4px;color:rgba(255,255,255,.7);}
+.mifr{position:absolute;inset:0;width:100%;height:100%;border:none;z-index:5;}
+
+/* modal body */
+.mbody{padding:22px 26px 26px;}
+.mtop{display:flex;gap:16px;align-items:flex-start;margin-bottom:15px;}
+.mthumb{flex-shrink:0;width:84px;border:1px solid var(–bord);overflow:hidden;aspect-ratio:2/3;background:var(–surf);border-radius:2px;}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.minfo{flex:1;}
+.minfo h2{font-family:Impact,“Arial Black”,sans-serif;font-size:1.75rem;letter-spacing:2px;color:var(–text);line-height:1;margin-bottom:4px;}
+.mmeta{font-family:monospace;font-size:.6rem;color:var(–muted);letter-spacing:2px;margin-bottom:9px;}
+.mscr{display:flex;align-items:baseline;gap:6px;}
+.mscr-n{font-family:Impact,sans-serif;font-size:2.6rem;color:var(–gold);line-height:1;text-shadow:0 0 18px rgba(201,168,76,.4);}
+.mscr-l{font-family:monospace;font-size:.56rem;color:var(–muted);letter-spacing:2px;}
+.mdesc{font-size:.95rem;line-height:1.8;color:#9d9595;font-style:italic;border-left:2px solid var(–gold);padding-left:12px;margin-bottom:16px;}
+.mgtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.mgtag{font-family:monospace;font-size:.56rem;padding:2px 8px;border:1px solid var(–bord);color:var(–muted);letter-spacing:1px;border-radius:2px;}
+
+/* comments */
+.csec{border-top:1px solid var(–bord);padding-top:18px;}
+.csec h3{font-family:Impact,sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(–text);margin-bottom:14px;}
+.cform{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.crow{display:flex;gap:8px;}
+.ci{
+background:var(–surf);border:1px solid var(–bord);
+color:var(–text);padding:8px 11px;
+font-family:Georgia,serif;font-size:.92rem;
+outline:none;border-radius:2px;width:100%;
+transition:border-color .15s;
+}
+.ci:focus{border-color:var(–gold);}
+.ci::placeholder{color:var(–muted);font-style:italic;}
+.ci-name{flex:0 0 150px;}
+.rbox{
+display:flex;gap:3px;align-items:center;
+padding:8px 11px;
+background:var(–surf);border:1px solid var(–bord);
+border-radius:2px;flex-shrink:0;
+}
+.rlbl{font-family:monospace;font-size:.52rem;color:var(–muted);letter-spacing:1px;margin-right:3px;}
+.rs{
+background:none;border:none;color:var(–muted);
+font-size:1.1rem;cursor:pointer;padding:0 2px;
+transition:color .12s,transform .12s;
+}
+.rs:hover,.rs.on{color:var(–gold);}
+.rs:hover{transform:scale(1.2);}
+.cta{resize:vertical;min-height:72px;}
+.sbtn{
+align-self:flex-end;
+background:var(–gold);color:#000;border:none;
+padding:9px 26px;
+font-family:Impact,sans-serif;font-size:.9rem;letter-spacing:3px;
+cursor:pointer;border-radius:2px;transition:background .15s,transform .1s;
+}
+.sbtn:hover{background:var(–gold2);transform:translateY(-1px);}
+.sbtn:active{transform:translateY(0);}
+.clist{display:flex;flex-direction:column;gap:12px;}
+.citem{
+background:var(–surf);border:1px solid var(–bord);
+padding:12px;border-radius:2px;
+}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.cauthor{font-family:Impact,sans-serif;font-size:.9rem;letter-spacing:2px;color:var(–gold);}
+.cdate{font-family:monospace;font-size:.55rem;color:var(–muted);}
+.cstars{color:var(–gold);font-size:.72rem;margin-bottom:4px;}
+.ctxt{font-size:.88rem;color:#928a8a;line-height:1.65;font-style:italic;}
+.no-c{text-align:center;color:var(–muted);font-style:italic;padding:18px;font-size:.88rem;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(–bord);}
+
+@media(max-width:700px){
+header{padding:0 12px;}
+nav{display:none;}
+.hero{padding:32px 12px 26px;}
+10:08
+.stats{gap:20px;padding:12px;}
+.controls{padding:0 12px 16px;}
+.grid{padding:0 12px 40px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));}
+.mbody{padding:16px 13px;}
+.mtop{flex-direction:column;}
+.mthumb{width:72px;}
+.crow{flex-direction:column;}
+.ci-name{flex:unset;}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo">CINE<span>MATICA</span></div>
+  <nav>
+    <button class="active" onclick="setType('all',this)">Все</button>
+    <button onclick="setType('film',this)">Фильмы</button>
+    <button onclick="setType('series',this)">Сериалы</button>
+    <button onclick="setGenre('Драма')">Драма</button>
+    <button onclick="setGenre('Триллер')">Триллер</button>
+    <button onclick="setGenre('Sci-Fi')">Sci-Fi</button>
+    <button onclick="setGenre('Криминал')">Криминал</button>
+    <button onclick="setGenre('Ужасы')">Ужасы</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">✦ Кинематографический рейтинг ✦</p>
+  <h1>Лучшие<br><em>фильмы</em> &amp; сериалы</h1>
+  <p>120 работ мирового кинематографа с постерами и трейлерами</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><b id="st">120</b><span>Всего</span></div>
+  <div class="stat"><b id="sf">0</b><span>Фильмов</span></div>
+  <div class="stat"><b id="ss">0</b><span>Сериалов</span></div>
+  <div class="stat"><b>9.5</b><span>Топ оценка</span></div>
+</div>
+
+<div class="controls">
+  <div class="sw">
+    <span class="sw-ic">🔍</span>
+    <input type="text" placeholder="Поиск по названию или жанру…" id="q" oninput="render()">
+  </div>
+  <button class="fb on" id="fb0" onclick="setType('all',this)">Все</button>
+  <button class="fb" id="fb1" onclick="setType('film',this)">Фильмы</button>
+  <button class="fb" id="fb2" onclick="setType('series',this)">Сериалы</button>
+  <select class="ss" onchange="sortBy=this.value;render()">
+    <option value="score">По оценке ↓</option>
+    <option value="year">По году ↓</option>
+    <option value="title">По названию</option>
+  </select>
+</div>
+
+<div class="lbl" id="lbl">Все — 120 результатов</div>
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+
+<div class="bk" id="bk" onclick="bgClose(event)">
+  <div class="modal">
+    <button class="mcls" onclick="closeModal()">✕</button>
+
+```
+<div class="vzone" id="vzone">
+  <img class="vpbg"  id="vpbg"  src="" alt="">
+  <img class="vpctr" id="vpctr" src="" alt="">
+  <div class="vov" id="vov" onclick="playTrailer()">
+    <div class="pbig"></div>
+    <span class="plbl">СМОТРЕТЬ ТРЕЙЛЕР</span>
+  </div>
+</div>
+
+<div class="mbody">
+  <div class="mtop">
+    <div class="mthumb"><img id="mth" src="" alt=""></div>
+    <div class="minfo">
+      <h2 id="mttl"></h2>
+      <div class="mmeta" id="mmeta"></div>
+      <div class="mscr">
+        <span class="mscr-n" id="mscr"></span>
+        <span class="mscr-l">/ 10</span>
+      </div>
+    </div>
+  </div>
+  <p class="mdesc" id="mdesc"></p>
+  <div class="mgtags" id="mgtags"></div>
+
+  <div class="csec">
+    <h3>КОММЕНТАРИИ</h3>
+    <div class="cform">
+      <div class="crow">
+        <input class="ci ci-name" type="text" placeholder="Ваше имя" id="cname">
+        <div class="rbox">
+          <span class="rlbl">ОЦЕНКА</span>
+          <button class="rs" data-v="1" onclick="setR(1)">★</button>
+          <button class="rs" data-v="2" onclick="setR(2)">★</button>
+          <button class="rs" data-v="3" onclick="setR(3)">★</button>
+          <button class="rs" data-v="4" onclick="setR(4)">★</button>
+          <button class="rs" data-v="5" onclick="setR(5)">★</button>
+        </div>
+      </div>
+      <textarea class="ci cta" placeholder="Ваш комментарий…" id="ctxt"></textarea>
+      <button class="sbtn" onclick="addComment()">ОТПРАВИТЬ</button>
+    </div>
+    <div class="clist" id="clist"></div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+var MOVIES = [
+10:08
+{id:1,  t:"Побег из Шоушенка",      y:1994, tp:"film",   sc:9.3, g:["Драма"],              d:"Фрэнк Дарабонт",  dur:"2ч 22мин",    p:"https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg", yt:"6hB3S9bIaco", desc:"История о надежде, дружбе и свободе духа. Энди Дюфрейн осуждён за убийство, которого не совершал."},
+  {id:2,  t:"Крёстный отец",           y:1972, tp:"film",   sc:9.2, g:["Драма","Криминал"],   d:"Ф.Ф. Коппола",    dur:"2ч 55мин",    p:"https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsLegiokantuU.jpg", yt:"sY1S34973zA", desc:"Эпическая сага о семье американских мафиози, власти, предательстве и цене лояльности."},
+  {id:3,  t:"Во все тяжкие",           y:2008, tp:"series", sc:9.5, g:["Драма","Криминал"],   d:"Винс Гиллиган",   dur:"5 сезонов",   p:"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",  yt:"HhesaQXLuRY", desc:"Учитель химии превращается в криминального гения, производя метамфетамин."},
+  {id:4,  t:"Тёмный рыцарь",           y:2008, tp:"film",   sc:9.0, g:["Экшн","Триллер"],     d:"К. Нолан",        dur:"2ч 32мин",    p:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg", yt:"EXeTwQWrcwY", desc:"Бэтмен противостоит Джокеру — воплощению хаоса, который сеет панику в Готэме."},
+  {id:5,  t:"Чернобыль",               y:2019, tp:"series", sc:9.3, g:["История","Драма"],    d:"Йохан Ренк",      dur:"5 эпизодов",  p:"https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg", yt:"s9APLXM9Ei8", desc:"Минисериал HBO о катастрофе на ЧАЭС в 1986 году."},
+  {id:6,  t:"Игра престолов",          y:2011, tp:"series", sc:9.2, g:["Фэнтези","Драма"],    d:"Бениофф, Вайс",   dur:"8 сезонов",   p:"https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg", yt:"KPLWWIOCOOQ", desc:"Политические интриги и война в эпическом мире Вестероса."},
+  {id:7,  t:"Список Шиндлера",         y:1993, tp:"film",   sc:9.0, g:["Драма","История"],    d:"С. Спилберг",     dur:"3ч 15мин",    p:"https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg", yt:"gG22XNhtnoY", desc:"Реальная история Оскара Шиндлера, спасшего более тысячи евреев во время Холокоста."},
+  {id:8,  t:"Прослушка",               y:2002, tp:"series", sc:9.3, g:["Криминал","Драма"],   d:"Дэвид Саймон",    dur:"5 сезонов",   p:"https://image.tmdb.org/t/p/w500/4bCTOPmgfYDVRFkLjvPtCEJB5vQ.jpg", yt:"JvGJh_D9wBs", desc:"Полицейские наблюдают за наркодилерами Балтимора. Одна из лучших криминальных драм."},
+  {id:9,  t:"Клан Сопрано",            y:1999, tp:"series", sc:9.2, g:["Драма","Криминал"],   d:"Дэвид Чейз",      dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/57okJJUBK0AaijxHa9oqo6oBmwq.jpg", yt:"aF54NqHkI-0", desc:"Гангстер Тони Сопрано балансирует между семейными ценностями и руководством мафией."},
+  {id:10, t:"Настоящий детектив",      y:2014, tp:"series", sc:9.0, g:["Триллер","Криминал"], d:"Ник Пиццолатто",  dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/zdKRDaOceBj99rScRBM8FCDNnUU.jpg", yt:"2TonDMkFT8Q", desc:"Два детектива расследуют серию ритуальных убийств в Луизиане."},
+  {id:11, t:"Властелин колец: Возвращение короля", y:2003, tp:"film", sc:9.0, g:["Фэнтези","Приключения"], d:"П. Джексон", dur:"3ч 21мин", p:"https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg", yt:"r5X-hFf6Bwo", desc:"Грандиозный финал трилогии о войне за Кольцо Всевластья."},
+  {id:12, t:"Пульп Фикшн",             y:1994, tp:"film",   sc:8.9, g:["Криминал","Комедия"], d:"К. Тарантино",    dur:"2ч 34мин",    p:"https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg", yt:"s7EdQ4FqbhY", desc:"Переплетённые истории преступников в Лос-Анджелесе."},
+  {id:13, t:"Наследники",              y:2018, tp:"series", sc:8.9, g:["Драма","Комедия"],    d:"Дж. Армстронг",   dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/qjL96hiE4CpRDc2q5cEqh0WGHf6.jpg", yt:"OWVfbHqEMhU", desc:"Семья медиамагната борется за контроль над империей."},
+10:08
+{id:14, t:"Лучше звоните Солу",      y:2015, tp:"series", sc:8.9, g:["Драма","Криминал"],   d:"Винс Гиллиган",   dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/fC2HDm5t0kR9WNpNuA7hhYS4Vmr.jpg", yt:"HN4oZdykJFc", desc:"Предыстория адвоката Сола Гудмана — как Джимми МакГилл стал юристом преступного мира."},
+  {id:15, t:"Гравити Фолз",            y:2012, tp:"series", sc:8.9, g:["Анимация","Мистерия"],d:"Алекс Хирш",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/5GFkMhFpSHHHFRiVEzWqcWMTjBd.jpg", yt:"fBs89MVjDtk", desc:"Близнецы проводят лето в таинственном городке, полном паранормальных явлений."},
+  {id:16, t:"Форрест Гамп",            y:1994, tp:"film",   sc:8.8, g:["Драма","Комедия"],    d:"Р. Земекис",      dur:"2ч 22мин",    p:"https://image.tmdb.org/t/p/w500/saHP97rTPS5eLmrLQEcANmKrsFl.jpg", yt:"bLvqoHBptjg", desc:"Жизнь простодушного Форреста Гампа в эпицентре американской истории."},
+  {id:17, t:"Бойцовский клуб",         y:1999, tp:"film",   sc:8.8, g:["Триллер","Драма"],    d:"Д. Финчер",       dur:"2ч 19мин",    p:"https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg", yt:"qtRKdVHc-cE", desc:"Офисный работник создаёт подпольный бойцовский клуб, который перерастает в нечто большее."},
+  {id:18, t:"Начало",                  y:2010, tp:"film",   sc:8.8, g:["Sci-Fi","Триллер"],   d:"К. Нолан",        dur:"2ч 28мин",    p:"https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg", yt:"YoHD9XEInc0", desc:"Похититель идей должен посадить мысль в чужой разум через несколько уровней сновидений."},
+  {id:19, t:"Острые козырьки",         y:2013, tp:"series", sc:8.8, g:["Криминал","Драма"],   d:"Стивен Найт",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/wiE9doxiLwq3WierobiH1j6Dh2c.jpg", yt:"oVzVdvGIC7U", desc:"Бирмингемская гангстерская семья Шелби строит криминальную империю после Первой мировой."},
+  {id:20, t:"Одни из нас",             y:2023, tp:"series", sc:8.8, g:["Ужасы","Драма"],      d:"К. Мэйзин",       dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg", yt:"uLtkt8BonwM", desc:"Постапокалиптический мир, захваченный грибковой инфекцией. История выживания и любви."},
+  {id:21, t:"Тёмная",                  y:2017, tp:"series", sc:8.8, g:["Sci-Fi","Мистерия"],  d:"Б.Б. Одар",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/apbrbWs5WHD6aWAV6EFi5GRrLMs.jpg", yt:"rrwycJ08PSA", desc:"В немецком городке события разворачиваются одновременно в нескольких временных эпохах."},
+  {id:22, t:"Гудфеллас",               y:1990, tp:"film",   sc:8.7, g:["Криминал","Биография"],d:"М. Скорсезе",    dur:"2ч 26мин",    p:"https://image.tmdb.org/t/p/w500/6QMSLvU3oVFMjShkfKMb2EHkKaP.jpg", yt:"qo5jJpHtI1Y", desc:"Восхождение и падение Генри Хилла в нью-йоркской мафии."},
+  {id:23, t:"Мандалорец",              y:2019, tp:"series", sc:8.7, g:["Sci-Fi","Вестерн"],   d:"Джон Фавро",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/sWgBv7LV2reencez1MD7BuXqlBd.jpg", yt:"aOC8E8z_ifw", desc:"Охотник за головами в далёкой галактике берёт под защиту малыша Йоду."},
+  {id:24, t:"Карточный домик",         y:2013, tp:"series", sc:8.7, g:["Драма","Триллер"],    d:"Бо Уиллимон",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/hKkZc7L4HGs3bTLZDxNmczqESvJ.jpg", yt:"UW7fToE_oGQ", desc:"Циничный политик манипулирует всеми вокруг ради власти."},
+  {id:25, t:"Корона",                  y:2016, tp:"series", sc:8.7, g:["История","Биография"],d:"Питер Морган",     dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/1M876KPjulVwppEpldhdc8V4o68.jpg", yt:"JWtnJjn6ng0", desc:"Сага о правлении королевы Елизаветы II."},
+  {id:26, t:"Симпсоны",                y:1989, tp:"series", sc:8.7, g:["Анимация","Комедия"], d:"Мэтт Грёнинг",    dur:"35+ сезонов", p:"https://image.tmdb.org/t/p/w500/nyKEMUWCGHrMxTDPk1fipJGR6La.jpg", yt:"tE0yG4FKPAY", desc:"Культовая семья Симпсонов в городке Спрингфилд."},
+10:08
+
+
+{id:27, t:"Пацаны",                  y:2019, tp:"series", sc:8.7, g:["Sci-Fi","Экшн"],      d:"Эрик Криптон",    dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/mY7SeH4HFFxW1hiI6cWuwCRKptN.jpg", yt:"sGH4CTzao0A", desc:"Мир корпоративных супергероев. Группа обычных людей идёт против системы."},
+  {id:28, t:"Матрица",                 y:1999, tp:"film",   sc:8.7, g:["Sci-Fi","Экшн"],      d:"Вачовски",        dur:"2ч 16мин",    p:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg", yt:"vKQi3bBA1y8", desc:"Хакер обнаруживает, что мир — лишь компьютерная симуляция."},
+  {id:29, t:"Интерстеллар",            y:2014, tp:"film",   sc:8.6, g:["Sci-Fi","Драма"],     d:"К. Нолан",        dur:"2ч 49мин",    p:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", yt:"zSWdZVtXT7E", desc:"Астронавты отправляются через червоточину в поисках новой планеты для человечества."},
+  {id:30, t:"Ход королевы",            y:2020, tp:"series", sc:8.6, g:["Драма"],              d:"Скотт Фрэнк",     dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/34OGjFEbHj0E3lE2w0iTUVqqwGh.jpg", yt:"CDrieqwSdgI", desc:"Девочка-вундеркинд с шахматным даром поднимается к вершине мирового спорта."},
+  {id:31, t:"Мир Дикого Запада",       y:2016, tp:"series", sc:8.6, g:["Sci-Fi","Вестерн"],   d:"Дж. Нолан",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/8MfgyFHf7XEboZJPZXCIDqqiz6e.jpg", yt:"sU0oZsqCtiE", desc:"В парке с андроидами у роботов начинает просыпаться сознание."},
+  {id:32, t:"Молчание ягнят",          y:1991, tp:"film",   sc:8.6, g:["Триллер","Ужасы"],    d:"Дж. Демми",       dur:"1ч 58мин",    p:"https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg", yt:"W6Mm8Sbe__o", desc:"Стажёр ФБР консультируется с Ганнибалом Лектером для поимки серийного убийцы."},
+  {id:33, t:"Унесённые призраками",    y:2001, tp:"film",   sc:8.6, g:["Аниме","Фэнтези"],    d:"Хаяо Миядзаки",   dur:"2ч 5мин",    p:"https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg", yt:"ByXuk9QqQkk", desc:"Тихиро попадает в волшебный мир духов и должна спасти родителей."},
+  {id:34, t:"Сёгун",                   y:2024, tp:"series", sc:8.6, g:["История","Драма"],    d:"Р. Кондо",        dur:"10 эпизодов", p:"https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg4bQkFAJnCT.jpg", yt:"aJR4rnwk7Eo", desc:"Английский мореплаватель в феодальной Японии XVI века втянут в борьбу за власть."},
+  {id:35, t:"Семь",                    y:1995, tp:"film",   sc:8.6, g:["Триллер","Криминал"], d:"Д. Финчер",       dur:"2ч 7мин",     p:"https://image.tmdb.org/t/p/w500/6yoghtyTpznpBik8EngEmJskVjO.jpg", yt:"znmZoVkCjpI", desc:"Детективы охотятся за убийцей, чьи преступления вдохновлены семью смертными грехами."},
+  {id:36, t:"Звёздные войны: Новая надежда", y:1977, tp:"film", sc:8.6, g:["Sci-Fi","Приключения"], d:"Дж. Лукас", dur:"2ч 1мин", p:"https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg", yt:"vZ734NWnAHA", desc:"Фермер присоединяется к повстанцам в борьбе против Галактической Империи."},
+  {id:37, t:"Минхант",                 y:2017, tp:"series", sc:8.6, g:["Криминал","Триллер"], d:"Д. Финчер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/vFkCGhHHrwP8ERFsaqBqAA2Equo.jpg", yt:"4yHmJiPqAK4", desc:"Агенты ФБР разрабатывают науку профилирования, беседуя с серийными убийцами."},
+  {id:38, t:"Мистер Робот",            y:2015, tp:"series", sc:8.5, g:["Триллер","Sci-Fi"],   d:"С. Эсмаил",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/oKIBhzZzDX07SoTnCmZVpznmBVP.jpg", yt:"xIBiJ_L6elos", desc:"Параноидальный хакер вступает в революционную группировку против корпораций."},
+  {id:39, t:"1+1 (Неприкасаемые)",     y:2011, tp:"film",   sc:8.5, g:["Драма","Комедия"],    d:"О. Накаш",        dur:"1ч 52мин",    p:"https://image.tmdb.org/t/p/w500/bLzaAbvCPjh7pNbxhiwb5mhFQ6U.jpg", yt:"WPUIgT4e5xk", desc:"Аристократ-паралитик нанимает бывшего заключённого. Французский шедевр о дружбе."},
+10:08
+{id:40, t:"Пространство",            y:2015, tp:"series", sc:8.5, g:["Sci-Fi","Драма"],     d:"М. Фергюс",       dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/9dZndDlNaqFqHABMSVGMOo2TLNF.jpg", yt:"HVbbOLFGOpQ", desc:"Детектив, активистка и пилот раскрывают межпланетный заговор в будущем."},
+  {id:41, t:"Паразиты",                y:2019, tp:"film",   sc:8.5, g:["Триллер","Драма"],    d:"Пон Джун-хо",     dur:"2ч 12мин",    p:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg", yt:"5xH0HfJHsaY", desc:"Семья бедняков проникает в жизнь богатой семьи. Социальная сатира-триллер."},
+  {id:42, t:"Американская история X",  y:1998, tp:"film",   sc:8.5, g:["Драма","Криминал"],   d:"Тони Кэй",        dur:"1ч 59мин",    p:"https://image.tmdb.org/t/p/w500/q8bHgli0NMJkXzkyh6ZGdkWfxn8.jpg", yt:"06gDiIV6qes", desc:"Бывший неонацист пытается удержать брата от повторения своих ошибок."},
+  {id:43, t:"Кобра Кай",               y:2018, tp:"series", sc:8.5, g:["Боевые искусства","Драма"], d:"Дж. Хёрвиц", dur:"6 сезонов", p:"https://image.tmdb.org/t/p/w500/6POBOhu5lnOzZWCZs3tPQ7BWYLM.jpg", yt:"xp7YOpSBCbk", desc:"Продолжение истории Малыша Каратиста: старые соперники снова встречаются."},
+  {id:44, t:"Отступники",              y:2006, tp:"film",   sc:8.5, g:["Криминал","Триллер"], d:"М. Скорсезе",     dur:"2ч 31мин",    p:"https://image.tmdb.org/t/p/w500/amvmeQWheahG3StKwIE1f7jRnkZ.jpg", yt:"SGWTpVVMFMw", desc:"Полицейский внедряется в мафию, а мафиози — в полицию."},
+  {id:45, t:"Побег",                   y:2005, tp:"series", sc:8.5, g:["Триллер","Экшн"],     d:"П. Шауэрс",       dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/6WYe0InjOGEkwnMgvzHa3w0Cdhw.jpg", yt:"El94OQDtAXA", desc:"Инженер идёт в тюрьму, чтобы вызволить брата, осуждённого за убийство."},
+  {id:46, t:"Ганнибал",                y:2013, tp:"series", sc:8.5, g:["Триллер","Ужасы"],    d:"Б. Фуллер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/fAuSMElcVlAEMvnqwDagOKOMQSK.jpg", yt:"iCCbj76E-IU", desc:"Ранние годы отношений агента Уилла Грэма и Ганнибала Лектера."},
+  {id:47, t:"Дюна: Часть вторая",      y:2024, tp:"film",   sc:8.5, g:["Sci-Fi","Приключения"],d:"Д. Вильнёв",      dur:"2ч 46мин",    p:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", yt:"Way9Dexny3w", desc:"Пол Атрейдес объединяется с фрименами против врагов своей семьи."},
+  {id:48, t:"Сияние",                  y:1980, tp:"film",   sc:8.4, g:["Ужасы","Триллер"],    d:"С. Кубрик",       dur:"2ч 26мин",    p:"https://image.tmdb.org/t/p/w500/xazWoLealQwEgqZ89MLZklLZD3k.jpg", yt:"5Cb3ik6zP2I", desc:"Писатель с семьёй зимует в горном отеле и постепенно теряет рассудок."},
+  {id:49, t:"Джокер",                  y:2019, tp:"film",   sc:8.4, g:["Триллер","Драма"],    d:"Т. Филлипс",      dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg", yt:"zAGVQLHvwOY", desc:"Неудачливый комик превращается в культового злодея Готэма."},
+  {id:50, t:"Чужой",                   y:1979, tp:"film",   sc:8.4, g:["Sci-Fi","Ужасы"],     d:"Ридли Скотт",     dur:"1ч 57мин",    p:"https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg", yt:"LjLamj-b0I8", desc:"Экипаж космического корабля сталкивается со смертоносным ксеноморфом."},
+  {id:51, t:"Мстители: Финал",         y:2019, tp:"film",   sc:8.4, g:["Экшн","Sci-Fi"],      d:"Братья Руссо",    dur:"3ч 1мин",     p:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg", yt:"TcMBFSGVi1c", desc:"Мстители предпринимают последнюю попытку обратить Щелчок Таноса."},
+  {id:52, t:"Рассказ служанки",        y:2017, tp:"series", sc:8.4, g:["Sci-Fi","Драма"],     d:"Б. Миллер",       dur:"6 сезонов",   p:"https://image.tmdb.org/t/p/w500/bFpd9tyeGGDDRGMkNiCFhzHMEQj.jpg", yt:"CTv7sTgJn6M", desc:"Антиутопия о теократическом обществе, где женщин превратили в инкубаторы."},
+10:08
+{id:53, t:"Бесстыдники",             y:2011, tp:"series", sc:8.4, g:["Комедия","Драма"],    d:"Д. Уэллс",        dur:"11 сезонов",  p:"https://image.tmdb.org/t/p/w500/oMaIfKKwRzA7PFKHGRsMJDJDkgv.jpg", yt:"rJ2x2qXR3w4", desc:"Многодетная семья Галлагеров выживает в трущобах Чикаго."},
+  {id:54, t:"Любовь. Смерть. Роботы", y:2019, tp:"series", sc:8.4, g:["Аниме","Sci-Fi"],     d:"Тим Миллер",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/hpWGSaU6N4dTt5xb0mvllNB8Z9a.jpg", yt:"wvYkHjEbBbE", desc:"Антология анимационных короткометражек разных стилей и жанров."},
+  {id:55, t:"Озарк",                   y:2017, tp:"series", sc:8.4, g:["Криминал","Драма"],   d:"Б. Дюбюк",        dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/mT9Rm4bXwFqLJYPfHLF9bCFxJnm.jpg", yt:"N5X23YkpyaM", desc:"Финансист отмывает деньги для мексиканского картеля в Озарке."},
+  {id:56, t:"Апокалипсис сегодня",     y:1979, tp:"film",   sc:8.4, g:["Война","Драма"],      d:"Ф.Ф. Коппола",    dur:"2ч 33мин",    p:"https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg", yt:"TGSMcDQSdwI", desc:"Капитан армии США ищет в джунглях загадочного полковника Курца."},
+  {id:57, t:"Дом дракона",             y:2022, tp:"series", sc:8.4, g:["Фэнтези","Драма"],    d:"М. Сапочник",     dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/t9nyF3r0WAlJ7Kr6xcRYI4jr9jm.jpg", yt:"DotnJ7tTA34", desc:"Гражданская война Таргариенов за 200 лет до Игры престолов."},
+  {id:58, t:"Андор",                   y:2022, tp:"series", sc:8.4, g:["Sci-Fi","Драма"],     d:"Тони Гилрой",     dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/59SVNwLfoMnZPPB6ukW6dlPxAdI.jpg", yt:"0VqbRXka65Y", desc:"История о зарождении Повстанческого Альянса. Зрелая история мира Звёздных войн."},
+  {id:59, t:"Форс-мажоры",             y:2011, tp:"series", sc:8.4, g:["Драма","Комедия"],    d:"Аарон Корш",      dur:"9 сезонов",   p:"https://image.tmdb.org/t/p/w500/iP5BfwMWMKqgFxABpbwoCWXqiNA.jpg", yt:"2v8HHnxwGKo", desc:"Гений-юрист без диплома скрывает тайну, работая в крупной нью-йоркской фирме."},
+  {id:60, t:"Реквием по мечте",        y:2000, tp:"film",   sc:8.3, g:["Драма"],              d:"Д. Аронофски",    dur:"1ч 42мин",    p:"https://image.tmdb.org/t/p/w500/nOd6vjEmzCT0k4VYqsA2hwyi87C.jpg", yt:"2PogFRMNFwI", desc:"Истории наркотической зависимости, разрушающей жизни четырёх человек."},
+  {id:61, t:"Схватка",                 y:1995, tp:"film",   sc:8.3, g:["Криминал","Триллер"], d:"М. Манн",         dur:"2ч 50мин",    p:"https://image.tmdb.org/t/p/w500/zMVlbFGFKLFBheFtT4VsPcFHVeG.jpg", yt:"AUg3EHWpUqw", desc:"Легендарное противостояние копа и грабителя, удивительно похожих друг на друга."},
+  {id:62, t:"2001: Космическая одиссея",y:1968,tp:"film",   sc:8.3, g:["Sci-Fi"],             d:"С. Кубрик",       dur:"2ч 29мин",    p:"https://image.tmdb.org/t/p/w500/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg", yt:"oR_e9y-bka0", desc:"Путешествие на Юпитер и природа человеческой эволюции."},
+  {id:63, t:"Красота по-американски",  y:1999, tp:"film",   sc:8.3, g:["Драма","Комедия"],    d:"С. Мендес",       dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/wby9315QzKEwLgqpEkBfCyWwncp.jpg", yt:"9VANAMr2K5g", desc:"Средний американец переживает кризис среднего возраста."},
+  {id:64, t:"Топ Ган: Мэверик",        y:2022, tp:"film",   sc:8.3, g:["Экшн","Драма"],       d:"Дж. Косински",    dur:"2ч 10мин",    p:"https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg", yt:"giXco2jaZ_4", desc:"Лётчик Мэверик готовит молодых пилотов к опасной миссии."},
+  {id:65, t:"Рипли",                   y:2024, tp:"series", sc:8.3, g:["Криминал","Нуар"],    d:"С. Зэйлян",       dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/lCIXLTpzqZXEWOJm7IKBmKJe0g3.jpg", yt:"AxjmJx0DKSI", desc:"Мошенник Том Рипли в Италии 1960-х строит новую идентичность."},
+10:08
+{id:66, t:"Три билборда",            y:2017, tp:"film",   sc:8.1, g:["Драма","Комедия"],    d:"М. МакДона",      dur:"1ч 55мин",    p:"https://image.tmdb.org/t/p/w500/sC5LV3C6RILEBvPyX5m2oJpwD8x.jpg", yt:"kEHGoHjHp0s", desc:"Мать требует расследования убийства дочери с помощью трёх провокационных билбордов."},
+  {id:67, t:"Безумный Макс: Дорога ярости",y:2015,tp:"film",sc:8.1,g:["Экшн","Sci-Fi"],      d:"Дж. Миллер",      dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg", yt:"hEJnMQG9ev8", desc:"В постапокалиптической пустыне Макс помогает женщинам бежать от тирана."},
+  {id:68, t:"Звонок незнакомца",       y:2024, tp:"series", sc:8.1, g:["Триллер","Мистерия"], d:"Харлан Кобен",    dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/kPjlYJFeDqxTbHZJkSKkJOtXWIY.jpg", yt:"FXaTAXqoMF0", desc:"Незнакомец появляется в городке и раскрывает тайны жителей."},
+  {id:69, t:"Таксист",                 y:1976, tp:"film",   sc:8.2, g:["Драма","Криминал"],   d:"М. Скорсезе",     dur:"1ч 54мин",    p:"https://image.tmdb.org/t/p/w500/ekstpH614fwDX8DUln1a2Opz0N8.jpg", yt:"UKMFToGaFNA", desc:"Ветеран Вьетнама работает таксистом и решает очистить Нью-Йорк от скверны."},
+  {id:70, t:"Волк с Уолл-стрит",       y:2013, tp:"film",   sc:8.2, g:["Биография","Комедия"],d:"М. Скорсезе",     dur:"3ч",          p:"https://image.tmdb.org/t/p/w500/34m2tygAYBGqA9MXKhRDtzYd4IB.jpg", yt:"iszwuX1AK6A", desc:"Восхождение и падение биржевого мошенника Джордана Белфорта."},
+  {id:71, t:"Ла Каса де Папель",       y:2017, tp:"series", sc:8.2, g:["Криминал","Триллер"], d:"Алекс Пина",      dur:"5 частей",    p:"https://image.tmdb.org/t/p/w500/reEMJA1E1c6SgLDMtHFGhOmHRxv.jpg", yt:"htWpbfQjYK4", desc:"Профессор планирует ограбление Монетного двора Испании."},
+  {id:72, t:"Монти Пайтон и Грааль",   y:1975, tp:"film",   sc:8.2, g:["Комедия","Пародия"],  d:"Терри Гиллиам",   dur:"1ч 31мин",    p:"https://image.tmdb.org/t/p/w500/55FTcBgKUhEWxSEPhWNSoPlBGPl.jpg", yt:"tPFHR21BqQk", desc:"Абсурдное путешествие короля Артура и рыцарей в поисках Священного Грааля."},
+  {id:73, t:"Ходячие мертвецы",        y:2010, tp:"series", sc:8.2, g:["Ужасы","Драма"],      d:"Ф. Дарабонт",     dur:"11 сезонов",  p:"https://image.tmdb.org/t/p/w500/n4ycOakOXFn3r9oaBGAYJhFNLqL.jpg", yt:"Du15GP9KI1M", desc:"Выжившие пытаются существовать в мире, захваченном зомби."},
+  {id:74, t:"Ведьмак",                 y:2019, tp:"series", sc:8.2, g:["Фэнтези","Экшн"],     d:"Л. Хиссрик",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/cZ0d3rtvXPVvuiX22sP79K3Hmjz.jpg", yt:"ndl7BEKnbBY", desc:"Геральт из Ривии ищёт своё место в мире, где люди опаснее монстров."},
+  {id:75, t:"Хорошее место",           y:2016, tp:"series", sc:8.2, g:["Комедия","Фантастика"],d:"Майкл Шур",      dur:"4 сезона",    p:"https://image.tmdb.org/t/p/w500/kqxFCvPGFCGPgG2IIxHRiYPw23G.jpg", yt:"RyMSN_DTBRE", desc:"Женщина попадает на небеса по ошибке. Комедия о морали и смысле жизни."},
+  {id:76, t:"Острые предметы",         y:2018, tp:"series", sc:8.0, g:["Триллер","Драма"],    d:"Ж.-М. Валле",     dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/mMSobMUScqvbYVEQSj6JFQ0fOIW.jpg", yt:"BZbFJkS-kZ4", desc:"Журналистка возвращается в родной городок расследовать исчезновение девочек."},
+  {id:77, t:"Пришествие",              y:2016, tp:"film",   sc:7.9, g:["Sci-Fi","Драма"],     d:"Д. Вильнёв",      dur:"1ч 56мин",    p:"https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3dsFzBh7r5E.jpg", yt:"tFMo3UJ4B4g", desc:"Лингвистка пытается установить контакт с инопланетянами, прилетевшими на Землю."},
+  {id:78, t:"Жизнь Пи",                y:2012, tp:"film",   sc:7.9, g:["Приключения","Драма"],d:"Энг Ли",          dur:"2ч 7мин",     p:"https://image.tmdb.org/t/p/w500/lBLFiJcPSy6JA0oZq7wCpCp2k3n.jpg", yt:"1p8m5ZMasPM", desc:"Юноша выживает в океане на шлюпке вместе с бенгальским тигром."},
+10:08
+{id:79, t:"Падение дома Ашеров",     y:2023, tp:"series", sc:7.9, g:["Ужасы","Мистерия"],   d:"М. Флэнаган",     dur:"8 эпизодов",  p:"https://image.tmdb.org/t/p/w500/53wr7EwGtB53lkAlScSBSFTr0bR.jpg", yt:"HmTknsSL7GI", desc:"Гибель наследников фармацевтической династии раскрывает тёмные секреты."},
+  {id:80, t:"Почти знаменит",          y:2000, tp:"film",   sc:7.9, g:["Биография","Комедия"],d:"К. Кроу",         dur:"2ч 2мин",     p:"https://image.tmdb.org/t/p/w500/c4AugCHfnmJfkMM1Gi1e6Vt6Lay.jpg", yt:"HnEMlg6WMQo", desc:"Юный журналист путешествует с рок-группой для статьи в Rolling Stone."},
+  {id:81, t:"Тёмные начала",           y:2019, tp:"series", sc:7.9, g:["Фэнтези","Приключения"],d:"Дж. Торн",      dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/bBSLpIzfmBSEj25tqGdv3i1xzD6.jpg", yt:"jxIWEeVBi_M", desc:"Девочка в параллельном мире раскрывает правду о природе мироздания."},
+  {id:82, t:"Человек с Земли",         y:2007, tp:"film",   sc:7.9, g:["Sci-Fi","Драма"],     d:"Р. Шенкман",      dur:"1ч 27мин",    p:"https://image.tmdb.org/t/p/w500/i8FNFCoLUC1YqnEuHT3XMWxT0k.jpg", yt:"8zB3bqn4eSk", desc:"Профессор заявляет, что ему 14 000 лет и он был свидетелем всей истории."},
+  {id:83, t:"Бегущий по лезвию 2049", y:2017, tp:"film",   sc:8.0, g:["Sci-Fi","Нуар"],      d:"Д. Вильнёв",      dur:"2ч 44мин",    p:"https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg", yt:"gCcx85zbxz4", desc:"Офицер-репликант обнаруживает секрет, способный потрясти общество."},
+  {id:84, t:"Дюна",                    y:2021, tp:"film",   sc:8.0, g:["Sci-Fi","Приключения"],d:"Д. Вильнёв",      dur:"2ч 35мин",    p:"https://image.tmdb.org/t/p/w500/d5NXSklpcuveUsNUBivR0zIopFm.jpg", yt:"8g18jFHCLXk", desc:"Юный аристократ прибывает на пустынную планету, богатую спайсом."},
+  {id:85, t:"Пираты Карибского моря",  y:2003, tp:"film",   sc:8.0, g:["Приключения","Фэнтези"],d:"Г. Вербински", dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/z8onk7LV9Mmj6xoLqUBjFtAP3oF.jpg", yt:"naQr0uTrH_s", desc:"Пират Джек Воробей отправляется на поиски Чёрной жемчужины."},
+  {id:86, t:"Ла-Ла Ленд",              y:2016, tp:"film",   sc:8.0, g:["Мюзикл","Романтика"],  d:"Д. Шазелл",       dur:"2ч 8мин",    p:"https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg", yt:"0pdqf4P9MB8", desc:"Джазовый музыкант и актриса влюбляются в Лос-Анджелесе, преследуя мечты."},
+  {id:87, t:"Игра в кальмара",         y:2021, tp:"series", sc:8.0, g:["Триллер","Sci-Fi"],   d:"Хван Дон-хёк",    dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/dDlEmu3EZ0Pgg93X2Fe7HiBVOBh.jpg", yt:"oqxAJKy0ii4", desc:"Люди с долгами участвуют в смертельных детских играх ради денежного приза."},
+  {id:88, t:"Олень в мечте",           y:2023, tp:"series", sc:8.0, g:["Драма","Триллер"],    d:"Ричард Гэдд",     dur:"7 эпизодов",  p:"https://image.tmdb.org/t/p/w500/xPBKVrVjf8nhysGJFu6tHU3X1mo.jpg", yt:"Z_VKFR5tFbs", desc:"Стендап-комик становится жертвой преследования. Тяжёлая и важная история."},
+  {id:89, t:"Запах женщины",           y:1992, tp:"film",   sc:8.0, g:["Драма"],              d:"М. Брест",        dur:"2ч 37мин",    p:"https://image.tmdb.org/t/p/w500/f9ByGNKT4LkwNMkOOmXCPUWHNN9.jpg", yt:"aVxgcScEWIQ", desc:"Слепой офицер и студент отправляются в незабываемое путешествие в Нью-Йорк."},
+  {id:90, t:"Мстители",                y:2012, tp:"film",   sc:8.0, g:["Экшн","Sci-Fi"],      d:"Дж. Уидон",       dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24zEafoG99TeDo.jpg", yt:"eOrNdBpU9M8", desc:"Команда супергероев объединяется против Локи и его армии."},
+  {id:91, t:"Джентльмены",             y:2019, tp:"film",   sc:7.8, g:["Криминал","Комедия"], d:"Гай Ричи",        dur:"1ч 53мин",    p:"https://image.tmdb.org/t/p/w500/jtrhTYB7xSrJxR1vusu99nvnZ1g.jpg", yt:"Ify9S7hj480", desc:"Наркобарон продаёт свою империю в Лондоне — и начинается хаос."},
+10:08
+{id:92, t:"Аватар",                  y:2009, tp:"film",   sc:7.8, g:["Sci-Fi","Фэнтези"],   d:"Дж. Кэмерон",     dur:"2ч 42мин",    p:"https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg", yt:"5PSNL1qE6VY", desc:"Морпех управляет аватаром на планете Пандора и встаёт на сторону её обитателей."},
+  {id:93, t:"Мальчишник в Вегасе",     y:2009, tp:"film",   sc:7.7, g:["Комедия"],            d:"Т. Филлипс",      dur:"1ч 40мин",    p:"https://image.tmdb.org/t/p/w500/uluhlXubGu1VxU63boQTfBxQRPp.jpg", yt:"tcdUhdOlz9M", desc:"Друзья просыпаются в Вегасе без воспоминаний и без жениха."},
+  {id:94, t:"Социальная сеть",         y:2010, tp:"film",   sc:7.7, g:["Биография","Драма"],  d:"Д. Финчер",       dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg", yt:"lB95KLmpLR4", desc:"История создания Facebook — история предательства и миллиардов."},
+  {id:95, t:"Гравитация",              y:2013, tp:"film",   sc:7.7, g:["Sci-Fi","Триллер"],   d:"А. Куарон",       dur:"1ч 31мин",    p:"https://image.tmdb.org/t/p/w500/3hANUhGNBiCkPfG0TS3y1aHCFND.jpg", yt:"ox1Uq2mddDk", desc:"Два астронавта пытаются выжить в открытом космосе после катастрофы."},
+  {id:96, t:"Уэнсдэй",                 y:2022, tp:"series", sc:7.7, g:["Мистерия","Комедия"], d:"Тим Бёртон",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg", yt:"Di310ZS9scc", desc:"Уэнсдэй Аддамс раскрывает сверхъестественные тайны академии Невермор."},
+  {id:97, t:"Однажды в Голливуде",     y:2019, tp:"film",   sc:7.6, g:["Драма","Комедия"],    d:"К. Тарантино",    dur:"2ч 41мин",    p:"https://image.tmdb.org/t/p/w500/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg", yt:"ELeMaP8EPAA", desc:"Стареющий актёр наблюдает за закатом эпохи Голливуда в 1969 году."},
+  {id:98, t:"Анора",                   y:2024, tp:"film",   sc:7.8, g:["Романтика","Драма"],  d:"Ш. Бейкер",       dur:"2ч 19мин",    p:"https://image.tmdb.org/t/p/w500/ihzSjFalcqfE7FQdHk54iOCLIyH.jpg", yt:"6tGHFE1aMa4", desc:"Стриптизёрша выходит замуж за сына олигарха — семья летит разбираться."},
+  {id:99, t:"Аватар: Путь воды",       y:2022, tp:"film",   sc:7.6, g:["Sci-Fi","Фэнтези"],   d:"Дж. Кэмерон",     dur:"3ч 12мин",    p:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9ggmC.jpg", yt:"d9MyW72ELq0", desc:"Семья Салли сражается со старыми угрозами среди народа воды на Пандоре."},
+  {id:100,t:"Американские боги",       y:2017, tp:"series", sc:7.8, g:["Фэнтези","Драма"],    d:"Б. Фуллер",       dur:"3 сезона",    p:"https://image.tmdb.org/t/p/w500/v0BNuEu6U8vmWrxhfHHfNbAYa31.jpg", yt:"FcJ35E0R7yY", desc:"Бывший заключённый втягивается в войну между древними и новыми богами Америки."},
+  {id:101,t:"Ирландец",                y:2019, tp:"film",   sc:7.8, g:["Криминал","Биография"],d:"М. Скорсезе",    dur:"3ч 29мин",    p:"https://image.tmdb.org/t/p/w500/mbm8k3GFhXS0Rock3M7GEfm5GsU.jpg", yt:"RS3aHkkfuEY", desc:"Наёмный убийца рассказывает о своих связях с мафией и Хоффой."},
+  {id:102,t:"Субстанция",              y:2024, tp:"film",   sc:7.3, g:["Ужасы","Sci-Fi"],     d:"К. Фаржа",        dur:"2ч 21мин",    p:"https://image.tmdb.org/t/p/w500/lqoMzCcZYEFK729d6qzt349fB4o.jpg", yt:"MjHgFHEuHtE", desc:"Звезда вводит вещество, создающее улучшенную копию её самой."},
+  {id:103,t:"Конклав",                 y:2024, tp:"film",   sc:7.4, g:["Триллер","Драма"],    d:"Э. Бергер",       dur:"2ч",          p:"https://image.tmdb.org/t/p/w500/m9TtKqlLShgNB79LQdKCEApJDlH.jpg", yt:"mVSJXEEcYBE", desc:"Кардиналы избирают нового Папу — и начинается смертельная интрига."},
+  {id:104,t:"Тихий омут",              y:2018, tp:"film",   sc:7.5, g:["Ужасы","Sci-Fi"],     d:"Дж. Красински",   dur:"1ч 30мин",    p:"https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg", yt:"WR7cc5t7tv8", desc:"Семья выживает там, где монстры охотятся на звук."},
+10:08
+{id:105,t:"Мальчик в полосатой пижаме",y:2008,tp:"film", sc:7.8, g:["Война","Драма"],       d:"М. Херман",       dur:"1ч 34мин",    p:"https://image.tmdb.org/t/p/w500/vvhKVxQGEiPRmOH3HBLD4mPFd0V.jpg", yt:"hURYPJqpKoE", desc:"Сын офицера дружит с еврейским мальчиком по другую сторону забора концлагеря."},
+  {id:106,t:"Великий Гэтсби",          y:2013, tp:"film",   sc:7.2, g:["Романтика","Драма"],  d:"Б. Лурман",       dur:"2ч 23мин",    p:"https://image.tmdb.org/t/p/w500/c2SQMd00HLSGTPbcgbBeTqDejPE.jpg", yt:"O0lKXMbzqxw", desc:"Загадочный миллионер Гэтсби томится по потерянной любви."},
+  {id:107,t:"Дьявол носит Prada",      y:2006, tp:"film",   sc:6.9, g:["Комедия","Драма"],    d:"Д. Франкель",     dur:"1ч 49мин",    p:"https://image.tmdb.org/t/p/w500/iCmVyEcZHhpBCBMmPvV4vdlHmJR.jpg", yt:"GcS7KoF0jHs", desc:"Выпускница устраивается ассистентом к жестокой главреду модного журнала."},
+  {id:108,t:"Трон: Наследие",          y:2010, tp:"film",   sc:6.8, g:["Sci-Fi","Экшн"],      d:"Дж. Космин",      dur:"2ч 5мин",     p:"https://image.tmdb.org/t/p/w500/vuifSABRpSnxCAOxEnWpNbZSXpp.jpg", yt:"3pyk13eq37Q", desc:"Сын создателя цифрового мира ищет отца в виртуальной реальности."},
+  {id:109,t:"Детектив Пикачу",         y:2019, tp:"film",   sc:6.5, g:["Приключения","Комедия"],d:"Р. Леттерман",   dur:"1ч 44мин",    p:"https://image.tmdb.org/t/p/w500/9YMnUmNKvWBFpSHyuKWm8NMkKd4.jpg", yt:"1roy4o4tqQM", desc:"Молодой человек ищет пропавшего отца вместе с говорящим Пикачу."},
+  {id:110,t:"Американский папаша",     y:2005, tp:"series", sc:7.3, g:["Анимация","Комедия"], d:"С. Макфарлейн",   dur:"18 сезонов",  p:"https://image.tmdb.org/t/p/w500/8H3oJ3bMHaRj2i0GJSvRBGVNMSk.jpg", yt:"1nfMGnkkrOs", desc:"Агент ЦРУ пытается поддерживать образ идеальной американской семьи."},
+  {id:111,t:"Властелин колец: Кольца власти",y:2022,tp:"series",sc:6.9,g:["Фэнтези"],         d:"Дж.Д. Пэйн",      dur:"2 сезона",    p:"https://image.tmdb.org/t/p/w500/mYLOqiStMxDK3fYZFirgrMt8z5d.jpg", yt:"Nlwr2bxOZaA", desc:"Второй Век Средиземья: ковка колец власти и падение Нуменора."},
+  {id:112,t:"Номадленд",               y:2020, tp:"film",   sc:7.4, g:["Драма"],              d:"Хлоя Чжао",       dur:"1ч 48мин",    p:"https://image.tmdb.org/t/p/w500/okMFaFszyGjOaRCMhL0KFVW3J6r.jpg", yt:"6sxCFZ8_d84", desc:"Женщина после потери дома путешествует по американскому Западу в фургоне."},
+  {id:113,t:"Алита: Боевой ангел",     y:2019, tp:"film",   sc:7.3, g:["Sci-Fi","Экшн"],      d:"Р. Родригес",      dur:"2ч 2мин",    p:"https://image.tmdb.org/t/p/w500/7lhS1BPBM4SfTHQKREkl4kBpzaM.jpg", yt:"w7pYhpJaYW4", desc:"Доктор возвращает к жизни кибернетический организм — оказывается, она легендарный воин."},
+  {id:114,t:"Знакомьтесь, Джо Блэк",  y:1998, tp:"film",   sc:7.3, g:["Романтика","Драма"],  d:"М. Брест",        dur:"3ч 2мин",     p:"https://image.tmdb.org/t/p/w500/bPQINLpMJT5u5pf0T4bFBBfNRbN.jpg", yt:"KdHFQnCqQiA", desc:"Смерть принимает человеческий облик и влюбляется в дочь магната."},
+  {id:115,t:"Вспомнить всё",           y:1990, tp:"film",   sc:7.5, g:["Sci-Fi","Экшн"],      d:"П. Верхувен",     dur:"1ч 53мин",    p:"https://image.tmdb.org/t/p/w500/yIJoaLTQ1l0EJVv9MXIpbLFBfEj.jpg", yt:"Qw_bCc_MxEU", desc:"Рабочий узнаёт, что его воспоминания поддельны — заговор на Марсе."},
+  {id:116,t:"Кловерфилд",              y:2008, tp:"film",   sc:7.0, g:["Ужасы","Sci-Fi"],     d:"М. Ривз",         dur:"1ч 25мин",    p:"https://image.tmdb.org/t/p/w500/f44RoM4tCw6OjCHMqEDhOqEhiHR.jpg", yt:"P4EeVGMm_UM", desc:"Жители Нью-Йорка снимают на камеру нашествие монстра."},
+  {id:117,t:"Игра Молли",              y:2017, tp:"film",   sc:7.4, g:["Биография","Триллер"],d:"А. Соркин",        dur:"2ч 20мин",    p:"https://image.tmdb.org/t/p/w500/7vfr5A2IIJrGMQKiSEFChBcLIr2.jpg", yt:"Gb8hQWl5mI0", desc:"Бывшая лыжница организует самый дорогой нелегальный покер в истории."},
+10:08
+{id:118,t:"Мальчишник в Вегасе 2",  y:2011, tp:"film",   sc:6.4, g:["Комедия"],            d:"Т. Филлипс",      dur:"1ч 42мин",    p:"https://image.tmdb.org/t/p/w500/wJ9DgRUk5OEHaWlBEFbTqjNFvE1.jpg", yt:"9GZfpP9vOCQ", desc:"Та же компания — но теперь катастрофа разворачивается в Бангкоке."},
+  {id:119,t:"Побег из Нью-Йорка",      y:1981, tp:"film",   sc:7.1, g:["Sci-Fi","Экшн"],      d:"Дж. Карпентер",   dur:"1ч 39мин",    p:"https://image.tmdb.org/t/p/w500/oJzc7z4lSG1Ky5EVqbVVh7iOQ9O.jpg", yt:"qOCjdE2DQbc", desc:"В будущем весь Манхэттен — тюрьма. Наёмник должен спасти президента."},
+  {id:120,t:"Апокалипсис",             y:2009, tp:"film",   sc:6.2, g:["Фэнтези","Приключения"],d:"Р. Родригес",    dur:"1ч 49мин",    p:"https://image.tmdb.org/t/p/w500/yH71Rjh01usnCHtXUXtTpFkXm1l.jpg", yt:"9kU3gg0g6JA", desc:"Воин ацтекского племени проходит опасный путь, чтобы спасти семью от захватчиков."},
+];
+
+// ── STATE ──
+var fType='all', fGenre='', sortBy='score', openId=null, uRating=0;
+var allComments={};
+
+function getData(){
+  var d=MOVIES.slice();
+  if(fType==='film')   d=d.filter(function(m){return m.tp==='film';});
+  if(fType==='series') d=d.filter(function(m){return m.tp==='series';});
+  if(fGenre)           d=d.filter(function(m){return m.g.indexOf(fGenre)>=0;});
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  if(q) d=d.filter(function(m){return m.t.toLowerCase().indexOf(q)>=0 || m.g.some(function(x){return x.toLowerCase().indexOf(q)>=0;});});
+  if(sortBy==='score') d.sort(function(a,b){return b.sc-a.sc;});
+  if(sortBy==='year')  d.sort(function(a,b){return b.y-a.y;});
+  if(sortBy==='title') d.sort(function(a,b){return a.t.localeCompare(b.t,'ru');});
+  return d;
+}
+
+function starsH(sc){
+  var n=Math.round(sc/2),h='';
+  for(var i=0;i<5;i++) h+='<span class="s'+(i<n?' on':'')+'">★</span>';
+  return h;
+}
+
+function render(){
+  var data=getData();
+  document.getElementById('lbl').textContent='Найдено — '+data.length+' результатов';
+  document.getElementById('sf').textContent=MOVIES.filter(function(m){return m.tp==='film';}).length;
+  document.getElementById('ss').textContent=MOVIES.filter(function(m){return m.tp==='series';}).length;
+  var g=document.getElementById('grid');
+  g.innerHTML='';
+  for(var i=0;i<data.length;i++){
+    var m=data[i];
+    var c=document.createElement('div');
+    c.className='card';
+    c.setAttribute('data-id',m.id);
+    var delay=Math.min(i*0.022,0.9);
+    c.style.animationDelay=delay+'s';
+    c.innerHTML=
+      '<div class="pbox">'+
+        '<img class="pimg" src="'+m.p+'" alt="'+m.t+'" loading="lazy" '+
+          'onerror="this.style.display=\'none\';this.parentNode.querySelector(\'.pskel\').style.display=\'flex\'">'+
+        '<div class="pskel" style="display:none">'+
+          '<div class="pskel-yr">'+m.y+'</div>'+
+          '<div class="pskel-ttl">'+m.t+'</div>'+
+        '</div>'+
+        '<div class="ov"></div>'+
+        '<div class="playic"></div>'+
+      '</div>'+
+      '<div class="rnk">#'+(i+1)+'</div>'+
+      '<span class="tbadge '+(m.tp==='film'?'tf':'ts')+'">'+(m.tp==='film'?'ФИЛЬМ':'СЕРИАЛ')+'</span>'+
+      '<div class="cinfo">'+
+        '<div class="ct">'+m.t+'</div>'+
+        '<div class="cm">'+m.y+' · '+m.d+'</div>'+
+        '<div class="csc"><div class="cst">'+starsH(m.sc)+'</div><span class="cn">'+m.sc+'</span></div>'+
+        '<div class="ctg">'+m.g.slice(0,2).map(function(x){return '<span class="tg">'+x+'</span>';}).join('')+'</div>'+
+      '</div>';
+    (function(id){c.onclick=function(){openModal(id);};})(m.id);
+    g.appendChild(c);
+  }
+}
+
+function openModal(id){
+  var m=null;
+  for(var i=0;i<MOVIES.length;i++){if(MOVIES[i].id===id){m=MOVIES[i];break;}}
+  if(!m) return;
+  openId=id; uRating=0;
+  document.querySelectorAll('.rs').forEach(function(b){b.classList.remove('on');});
+
+  document.getElementById('vpbg').src =m.p||'';
+  document.getElementById('vpctr').src=m.p||'';
+  document.getElementById('mth').src  =m.p||'';
+10:08
+document.getElementById('vpbg').style.opacity ='1';
+  document.getElementById('vpctr').style.opacity='1';
+
+  var vz=document.getElementById('vzone');
+  var old=vz.querySelector('iframe');
+  if(old) vz.removeChild(old);
+  document.getElementById('vov').style.display='';
+  vz.setAttribute('data-yt', m.yt||'');
+
+  document.getElementById('mttl').textContent=m.t;
+  document.getElementById('mmeta').textContent=m.y+' · '+m.d+' · '+m.dur;
+  document.getElementById('mscr').textContent=m.sc;
+  document.getElementById('mdesc').textContent=m.desc;
+  document.getElementById('mgtags').innerHTML=m.g.map(function(x){return '<span class="mgtag">'+x+'</span>';}).join('');
+
+  renderComments(id);
+  document.getElementById('cname').value='';
+  document.getElementById('ctxt').value='';
+  document.getElementById('bk').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function playTrailer(){
+  var vz=document.getElementById('vzone');
+  var tid=vz.getAttribute('data-yt');
+  if(!tid) return;
+  document.getElementById('vov').style.display='none';
+  document.getElementById('vpbg').style.opacity='0';
+  document.getElementById('vpctr').style.opacity='0';
+  var iframe=document.createElement('iframe');
+  iframe.className='mifr';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+tid+'?autoplay=1&rel=0';
+  iframe.setAttribute('allow','autoplay; fullscreen');
+  iframe.allowFullscreen=true;
+  vz.appendChild(iframe);
+}
+
+function bgClose(e){if(e.target===document.getElementById('bk')) closeModal();}
+function closeModal(){
+  document.getElementById('bk').classList.remove('open');
+  var vz=document.getElementById('vzone');
+  var iframe=vz.querySelector('iframe');
+  if(iframe) vz.removeChild(iframe);
+  document.getElementById('vov').style.display='';
+  document.getElementById('vpbg').style.opacity='1';
+  document.getElementById('vpctr').style.opacity='1';
+  document.body.style.overflow='';
+}
+
+function renderComments(id){
+  var el=document.getElementById('clist');
+  var cs=allComments[id]||[];
+  if(!cs.length){el.innerHTML='<div class="no-c">Будьте первым! ✦</div>';return;}
+  el.innerHTML=cs.map(function(c){
+    return '<div class="citem">'+
+      '<div class="chead"><span class="cauthor">'+esc(c.n)+'</span><span class="cdate">'+c.dt+'</span></div>'+
+      '<div class="cstars">'+'★'.repeat(c.r)+'☆'.repeat(5-c.r)+'</div>'+
+      '<div class="ctxt">'+esc(c.txt)+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function setR(v){
+  uRating=v;
+  document.querySelectorAll('.rs').forEach(function(b){
+    b.classList.toggle('on', parseInt(b.getAttribute('data-v'))<=v);
+  });
+}
+
+function addComment(){
+  var name=document.getElementById('cname').value.trim();
+  var txt=document.getElementById('ctxt').value.trim();
+  if(!name||!txt){alert('Введите имя и текст');return;}
+  if(!uRating){alert('Поставьте оценку ★');return;}
+  if(!allComments[openId]) allComments[openId]=[];
+  var dt=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  allComments[openId].unshift({n:name,txt:txt,r:uRating,dt:dt});
+  renderComments(openId);
+  document.getElementById('cname').value='';
+  document.getElementById('ctxt').value='';
+  setR(0);
+}
+
+function setType(t,btn){
+  fType=t; fGenre='';
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('on');});
+  var map={'all':'fb0','film':'fb1','series':'fb2'};
+  var el=document.getElementById(map[t]);
+  if(el) el.classList.add('on');
+  render();
+}
+
+function setGenre(g){
+  fGenre=(fGenre===g)?'':g;
+  render();
+}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape') closeModal();});
+
+// START
+render();
+</script>
+
+</body>
+</html>
